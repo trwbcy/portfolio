@@ -18,6 +18,7 @@
 var PORTFOLIO = window.PORTFOLIO = {};
 
 PORTFOLIO.cases = [
+  {"cat": "Tooling", "title": "ForgeOps", "k2": "Stack", "mitre": "Playbook as code · XQL", "line": "20 alert playbooks as guided steps: run one query, pick the branch that matches, leave with a draft closure note.", "proof": "Live tool", "tone": "#1F6FD1", "img": "img/cases/forgeops.jpg", "href": "https://trwbcy.github.io/forgeops"},
   {"cat": "Incident Response", "title": "The rented laptop", "k2": "MITRE", "mitre": "T1496", "line": "A C2 alert that was really a laptop rented to strangers. A 10:1 upload ratio proved it, and hunting found two more.", "proof": "Incident report + hunt", "tone": "#D9822B", "img": "img/cases/the-rented-laptop.jpg", "href": "assets/reports/the-rented-laptop.pdf"},
   {"cat": "Incident Response", "title": "The 16-minute lie", "k2": "MITRE", "mitre": "T1176", "line": "A DNS spyware alert traced to the exact browser process, once I proved the SIEM clock ran 16.5 minutes late.", "proof": "Incident report + story", "tone": "#D9822B", "img": "img/cases/the-16-minute-lie.jpg", "href": "assets/reports/the-16-minute-lie.pdf"},
   {"cat": "Incident Response", "title": "ClickFix wallet trap", "k2": "MITRE", "mitre": "T1204.004 · T1105 · T1620", "line": "A ClickFix lure tried to install a trojanized crypto wallet. Five pieces of evidence proved the RAT never ran.", "proof": "Incident report + story", "tone": "#D9822B", "img": "img/cases/clickfix-wallet-trap.jpg", "href": "assets/reports/clickfix-wallet-trap.pdf"},
@@ -67,7 +68,7 @@ PORTFOLIO.cols = [
       { head: 'Certifications / Defense', tone: '#1A62BE', lines: [['Blue Team Practitioner, Merit (2026)', 'https://drive.google.com/file/d/1-Bb-n_D1DiiYCAYBilZkvrQpXZ2LbmRT/view'], ['Network Security Practitioner, Merit (2025)', 'https://drive.google.com/file/d/1n3vkEEz4tGQjkw7M0-AJ-gqs6zbWM8jx/view'], ['TryHackMe SEC1 (2026)', 'https://drive.google.com/file/d/1MfZSdU-bP97LJ1Ihr-O48aqbDfZcBdaS/view'], ['Google IT Support (2023)', 'https://drive.google.com/file/d/1RB5ehE_-DovC1sgoII2FhV55qoF9Zdgr/view']] },
       { head: 'Capabilities', tone: '#4A4852', lines: [['Threat hunting'], ['Alert triage & investigation'], ['Detection engineering'], ['Incident response'], ['Adversary emulation']] },
       { head: 'Stack', tone: '#4A4852', lines: [['IBM QRadar · Cortex XDR'], ['TheHive · Wazuh · Splunk'], ['Sliver · Burp · BloodHound']] },
-      { head: 'Tools I built', tone: '#4A4852', lines: [['yntkts, binary lookup', 'https://trwbcy.github.io/yntkts'], ['PlugAndPwn, VS Code PoC'], ['DEDUCE, SOC detective game', 'https://trwbcy.github.io/deduce']] },
+      { head: 'Tools I built', tone: '#4A4852', lines: [['ForgeOps, playbook as code', 'https://trwbcy.github.io/forgeops'], ['yntkts, binary lookup', 'https://trwbcy.github.io/yntkts'], ['PlugAndPwn, VS Code PoC'], ['DEDUCE, SOC detective game', 'https://trwbcy.github.io/deduce']] },
       { head: 'Currently', tone: '#4A4852', lines: [['Security Analyst, enterprise SOC'], ['Studying information systems'], ['Rooting boxes on Hacktrace']] }
     ];
 
