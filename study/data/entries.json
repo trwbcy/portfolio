@@ -15422,5 +15422,679 @@
     "problems": [],
     "summary": "Menentukan tech stack prototipe portfolio: HTML dan CSS murni dengan animasi transition, keyframes, dan 3D transform (perspective, rotateY). Gambar di-recolor pakai Pillow, video demo direkam pakai Playwright Chromium headless lalu diolah ffmpeg.",
     "url": ""
+  },
+  {
+    "id": "course-thm-soc-l2-path-tracker-20261107",
+    "date": "2026-11-07",
+    "title": "Mapping the TryHackMe SOC Level 2 Path",
+    "platform": "TryHackMe",
+    "category": "Learning / Research",
+    "tags": [
+      "tryhackme",
+      "soc-l2",
+      "study-planning"
+    ],
+    "concepts": [
+      "module-based tracking",
+      "checking room access before planning"
+    ],
+    "terms": [
+      "SOC Level 2",
+      "learning path"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Broke the SOC Level 2 path into its modules, checked which rooms my plan can access, and wrote recap notes for the rooms I had already finished.",
+    "url": ""
+  },
+  {
+    "id": "research-ad-detection-self-study-plan-20261107",
+    "date": "2026-11-07",
+    "title": "Self-Study Route for Active Directory Detection",
+    "platform": "Self-study",
+    "category": "Concept / Active Directory",
+    "tags": [
+      "active-directory",
+      "detection-engineering",
+      "windows-logs"
+    ],
+    "concepts": [
+      "mapping lessons to event IDs",
+      "learning from public attack datasets"
+    ],
+    "terms": [
+      "Windows Security log",
+      "Sysmon",
+      "Event ID",
+      "AD homelab"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Mapped the AD detection rooms I cannot access to the Windows Security and Sysmon event IDs they cover, then planned to practice on public attack datasets and a small AD homelab.",
+    "url": ""
+  },
+  {
+    "id": "writing-fictionalized-soc-case-writeups-20261107",
+    "date": "2026-11-07",
+    "title": "Turning Closed SOC Cases into Fictionalized Write-ups",
+    "platform": "Personal Project",
+    "category": "Documentation",
+    "tags": [
+      "portfolio",
+      "incident-reporting",
+      "sanitization",
+      "writing"
+    ],
+    "concepts": [
+      "fictionalize identifiers, keep techniques real",
+      "report plus story format"
+    ],
+    "terms": [
+      "ClickFix",
+      "proxyware",
+      "clock skew"
+    ],
+    "commands": [],
+    "problems": [
+      "Every identifier had to be replaced without breaking the investigation logic"
+    ],
+    "summary": "Wrote a formal incident report and a story version for three closed cases: a ClickFix lure leading to a trojanized crypto wallet, a DNS alert pinned on the wrong browser because of a SIEM clock skew, and a proxyware hunt.",
+    "url": ""
+  },
+  {
+    "id": "lab-xql-alerts-dataset-file-context-20261108",
+    "date": "2026-11-08",
+    "title": "XQL: Pulling File Context from the Alerts Dataset",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "xql",
+      "edr",
+      "alert-enrichment"
+    ],
+    "concepts": [
+      "built-in fields over regex parsing",
+      "array fields need unwrapping"
+    ],
+    "terms": [
+      "alerts dataset",
+      "file_path",
+      "initiator_path",
+      "cgo_path",
+      "arrayindex",
+      "coalesce"
+    ],
+    "commands": [],
+    "problems": [
+      "Array fields passed straight into coalesce() never fall through, so arrayindex() has to run in a separate alter first",
+      "The description format changed silently, which broke the regex for older alerts"
+    ],
+    "summary": "Replaced a fragile regex on the alert description with built-in fields like file_path, initiator_path and cgo_path.",
+    "url": ""
+  },
+  {
+    "id": "lab-aql-find-edr-alert-in-siem-20261108",
+    "date": "2026-11-08",
+    "title": "Finding an EDR Alert Inside the SIEM",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "aql",
+      "siem",
+      "correlation"
+    ],
+    "concepts": [
+      "payload search when parsing is uncertain",
+      "narrow time window for speed"
+    ],
+    "terms": [
+      "UTF8(payload)",
+      "ILIKE"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Located a specific EDR alert in the SIEM by searching the raw payload for the alert ID and host, inside a narrow time window to keep the search fast.",
+    "url": ""
+  },
+  {
+    "id": "project-playbook-as-code-design-20261108",
+    "date": "2026-11-08",
+    "title": "Designing a Playbook-as-Code Investigation Tool",
+    "platform": "Personal Project",
+    "category": "Learning / Research",
+    "tags": [
+      "soc-tooling",
+      "playbooks",
+      "ux"
+    ],
+    "concepts": [
+      "guided investigation for junior analysts",
+      "template logic instead of AI",
+      "one step per screen"
+    ],
+    "terms": [
+      "Black Hat Arsenal",
+      "SOAR",
+      "CACAO"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Looked at what Black Hat Arsenal expects, compared the idea with SOAR and the CACAO playbook standard, and designed a wizard-style guided investigation for junior analysts.",
+    "url": ""
+  },
+  {
+    "id": "research-threat-map-literacy-20261108",
+    "date": "2026-11-08",
+    "title": "Reading Attack Maps the Right Way",
+    "platform": "Self-study",
+    "category": "Learning / Research",
+    "tags": [
+      "threat-intel",
+      "siem",
+      "concepts"
+    ],
+    "concepts": [
+      "detection telemetry is not compromise",
+      "event to offense to incident funnel"
+    ],
+    "terms": [
+      "threat map",
+      "offense"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Learned why public attack-map dashboards show detection telemetry, mostly blocked scans, and not breaches, then mapped it to the SIEM funnel from event to offense to incident.",
+    "url": ""
+  },
+  {
+    "id": "ir-ransomware-alert-java-lock-files-20261109",
+    "date": "2026-11-09",
+    "title": "Ransomware High Alert That Was Not Ransomware",
+    "platform": "Work",
+    "category": "DFIR",
+    "tags": [
+      "incident-response",
+      "ransomware",
+      "timeline",
+      "xql"
+    ],
+    "concepts": [
+      "extension alone is not an indicator",
+      "attribute the writing process",
+      "confirm with system owners"
+    ],
+    "terms": [
+      "lock file",
+      "fleet sweep"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Swept the fleet for a suspicious file extension, traced which process wrote the files and when, and showed they were Java lock files from planned application restarts on a server. Wrote a full report with a query appendix.",
+    "url": ""
+  },
+  {
+    "id": "triage-bruteforce-auth-backlog-20261109",
+    "date": "2026-11-09",
+    "title": "Brute-Force Alert Explained by an Authentication Backlog",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "triage",
+      "false-positive",
+      "authentication",
+      "edr"
+    ],
+    "concepts": [
+      "log backlog after reconnect",
+      "verify field names before querying"
+    ],
+    "terms": [
+      "authentication_story",
+      "preset",
+      "Schema tab"
+    ],
+    "commands": [],
+    "problems": [
+      "The authentication data needs preset instead of dataset, and guessed field names fail, so field names came from autocomplete and the Schema tab"
+    ],
+    "summary": "Showed that a burst of failed logins was a backlog of authentication events from a laptop reconnecting to the network.",
+    "url": ""
+  },
+  {
+    "id": "triage-vulnerable-driver-container-escape-20261109",
+    "date": "2026-11-09",
+    "title": "Vulnerable Driver and Container Escape Alerts",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "triage",
+      "byovd",
+      "containers"
+    ],
+    "concepts": [
+      "blocked BYOVD attempt",
+      "container escape false positive"
+    ],
+    "terms": [
+      "CVE-2021-21551",
+      "BYOVD",
+      "nsenter"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Triaged a blocked vulnerable driver load tied to CVE-2021-21551 and an nsenter container escape alert that turned out to be a false positive.",
+    "url": ""
+  },
+  {
+    "id": "hunting-remote-access-tool-cve-context-20261109",
+    "date": "2026-11-09",
+    "title": "Remote Access Tool Cases with CVE Context",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "pua",
+      "remote-access",
+      "threat-hunting"
+    ],
+    "concepts": [
+      "policy violation framing",
+      "impact and CVE in every finding"
+    ],
+    "terms": [
+      "AnyDesk",
+      "PUA"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Wrote threat hunting tickets for unauthorized AnyDesk use and added impact plus relevant CVEs to each finding.",
+    "url": ""
+  },
+  {
+    "id": "research-android-app-pentest-foundations-20261109",
+    "date": "2026-11-09",
+    "title": "Android App Pentesting Foundations",
+    "platform": "Self-study",
+    "category": "Learning / Research",
+    "tags": [
+      "mobile-security",
+      "android",
+      "methodology"
+    ],
+    "concepts": [
+      "emulator lab before rooting a daily phone",
+      "app pentest vs OS research",
+      "SSL pinning as a prerequisite"
+    ],
+    "terms": [
+      "jadx",
+      "MobSF",
+      "Frida",
+      "Burp Suite",
+      "IDOR",
+      "BOLA",
+      "DIVA",
+      "InsecureBankv2"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Studied the Android app pentest methodology: manifest review, static analysis with jadx and MobSF, dynamic analysis with Frida and Burp, exported components, and backend API testing for IDOR and BOLA.",
+    "url": ""
+  },
+  {
+    "id": "coursework-discrete-math-propositional-logic-20261109",
+    "date": "2026-11-09",
+    "title": "Propositional Logic for Discrete Math",
+    "platform": "Universitas Terbuka",
+    "category": "Learning / Research",
+    "tags": [
+      "coursework",
+      "discrete-math",
+      "logic"
+    ],
+    "concepts": [
+      "logical connectives",
+      "truth values"
+    ],
+    "terms": [
+      "proposition",
+      "conjunction",
+      "disjunction",
+      "implication",
+      "negation"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Worked through propositions and connectives (AND, OR, IMPLIES, NOT) by mapping them to the boolean logic I already use in scripts and queries, then built a study plan for the final exams.",
+    "url": ""
+  },
+  {
+    "id": "career-hunting-maturity-self-assessment-20261109",
+    "date": "2026-11-09",
+    "title": "Self-Assessing My Threat Hunting Maturity",
+    "platform": "Self-study",
+    "category": "Learning / Research",
+    "tags": [
+      "threat-hunting",
+      "career"
+    ],
+    "concepts": [
+      "hygiene hunts vs TTP hunts",
+      "hunts into permanent detections"
+    ],
+    "terms": [
+      "Hunting Maturity Model"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Mapped my hunting against the Hunting Maturity Model. Strong on hygiene and PUA hunts, next step is TTP-based hunts and turning hunts into permanent detections.",
+    "url": ""
+  },
+  {
+    "id": "hunting-webshell-reverse-proxy-soft-404-20261111",
+    "date": "2026-11-11",
+    "title": "Webshell Hunt and a Reverse Proxy Illusion",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "webshell",
+      "web-logs",
+      "threat-hunting"
+    ],
+    "concepts": [
+      "reverse proxy hides the real client",
+      "soft 404 creates fake hits"
+    ],
+    "terms": [
+      "ALFA webshell",
+      "soft 404",
+      "reverse proxy"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Hunted the fleet for ALFA webshell artifacts. Source equal to destination came from an internal reverse proxy, and the app's soft 404 explained the apparent hits. No webshell was present.",
+    "url": ""
+  },
+  {
+    "id": "hunting-mark-of-the-web-downloads-20261111",
+    "date": "2026-11-11",
+    "title": "Mark of the Web Hunting",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "motw",
+      "threat-hunting",
+      "shadow-it"
+    ],
+    "concepts": [
+      "download origin as a hunting lead",
+      "deleted before extraction"
+    ],
+    "terms": [
+      "Zone.Identifier",
+      "Mark of the Web",
+      "newly registered domain"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Used Zone.Identifier data to hunt risky downloads: a file from a newly registered domain deleted before extraction, unauthorized games, shadow IT templates, and cracked software from known piracy sources. Followed up with .js and .apk files from a messaging app.",
+    "url": ""
+  },
+  {
+    "id": "triage-dormant-malware-legacy-backup-20261111",
+    "date": "2026-11-11",
+    "title": "Dormant Malware in a Legacy Profile Backup",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "triage",
+      "malware",
+      "execution-evidence"
+    ],
+    "concepts": [
+      "present is not executed",
+      "scope before verdict"
+    ],
+    "terms": [
+      "Local Analysis Malware",
+      "true positive no impact"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Investigated a malware alert on files inside an old profile backup folder and proved they never executed and never spread.",
+    "url": ""
+  },
+  {
+    "id": "research-cmdkey-credential-discovery-20261111",
+    "date": "2026-11-11",
+    "title": "cmdkey /list and Credential Discovery",
+    "platform": "Self-study",
+    "category": "Learning / Research",
+    "tags": [
+      "mitre-attack",
+      "credential-access",
+      "windows"
+    ],
+    "concepts": [
+      "what Credential Manager listing reveals"
+    ],
+    "terms": [
+      "cmdkey",
+      "Credential Manager",
+      "T1555.004"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Learned what listing Windows Credential Manager entries reveals and how it maps to MITRE T1555.004.",
+    "url": ""
+  },
+  {
+    "id": "hunting-fortinet-advisory-hypothesis-20261112",
+    "date": "2026-11-12",
+    "title": "Hypothesis Hunt from New Fortinet Advisories",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "vulnerability-intel",
+      "threat-hunting",
+      "fortinet"
+    ],
+    "concepts": [
+      "hypothesis-driven hunting",
+      "negative results are worth logging"
+    ],
+    "terms": [
+      "PSIRT",
+      "FortiClient",
+      "FortiOS"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Researched the November Fortinet PSIRT batch, built a hunt around a FortiClient CVE, confirmed the exposure did not apply to our deployment, and logged the negative result with hygiene recommendations.",
+    "url": ""
+  },
+  {
+    "id": "docs-playbooks-plain-language-rewrite-20261112",
+    "date": "2026-11-12",
+    "title": "Rewriting 20 SOC Playbooks in Plain Language",
+    "platform": "Work",
+    "category": "Documentation",
+    "tags": [
+      "documentation",
+      "playbooks",
+      "writing"
+    ],
+    "concepts": [
+      "reader knows the next action",
+      "numbered steps plus decision tree"
+    ],
+    "terms": [
+      "playbook",
+      "decision tree"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Rewrote every alert playbook into short, numbered, conversational steps with a decision tree, so the reader knows what to do right away.",
+    "url": ""
+  },
+  {
+    "id": "project-forgeops-launch-20261113",
+    "date": "2026-11-13",
+    "title": "Shipping ForgeOps, a Playbook-as-Code Tool",
+    "platform": "Personal Project",
+    "category": "Web Development",
+    "tags": [
+      "soc-tooling",
+      "javascript",
+      "playbooks",
+      "open-source"
+    ],
+    "concepts": [
+      "one flow file per alert",
+      "guided steps that end in a closure note",
+      "pre-push data leak checks"
+    ],
+    "terms": [
+      "ForgeOps",
+      "static site",
+      "Node.js"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Launched a static web tool with guided investigation steps, query templates, branches, and a draft closure note at the end, plus a checker script that blocks private IPs and internal words from the public repo.",
+    "url": ""
+  },
+  {
+    "id": "docs-runbook-library-refresh-20261113",
+    "date": "2026-11-13",
+    "title": "Refreshing the Runbook Library",
+    "platform": "Work",
+    "category": "Documentation",
+    "tags": [
+      "documentation",
+      "runbooks"
+    ],
+    "concepts": [
+      "one technique per runbook",
+      "linking runbooks to playbooks"
+    ],
+    "terms": [
+      "runbook",
+      "playbook"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Began rewriting technique runbooks in the new plain-language style and linking each one to the playbooks that use it.",
+    "url": ""
+  },
+  {
+    "id": "triage-passkey-well-known-endpoint-20261114",
+    "date": "2026-11-14",
+    "title": "Triage: Passkey Well-Known Endpoint, Not an Attack",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "triage",
+      "false-positive",
+      "web-alerts",
+      "passkeys"
+    ],
+    "concepts": [
+      "browser behavior vs scanning",
+      "judge by the full path set"
+    ],
+    "terms": [
+      "/.well-known/passkey-endpoints",
+      "W3C well-known URI",
+      "privacy relay"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "A high-severity web alert on /.well-known/passkey-endpoints turned out to be password managers checking for passkey support through a privacy relay network.",
+    "url": ""
+  },
+  {
+    "id": "triage-localhost-health-checks-20261114",
+    "date": "2026-11-14",
+    "title": "Recognizing Localhost Health Checks in Web Logs",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "triage",
+      "web-logs",
+      "baselining"
+    ],
+    "concepts": [
+      "periodic self-requests"
+    ],
+    "terms": [
+      "127.0.0.1",
+      "curl",
+      "health check"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Identified repeating GET / requests from 127.0.0.1 with a curl user agent as scheduled health checks, not attacks.",
+    "url": ""
+  },
+  {
+    "id": "triage-failed-connections-system-netbios-20261114",
+    "date": "2026-11-14",
+    "title": "Failed Connections Where the Process Is System",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "triage",
+      "xql",
+      "edr",
+      "networking"
+    ],
+    "concepts": [
+      "System hides the real initiator",
+      "traffic direction from local vs remote port",
+      "ephemeral port bucketing",
+      "event-time IP over inventory IP"
+    ],
+    "terms": [
+      "PID 4",
+      "NetBIOS",
+      "UDP 137",
+      "UDP 138",
+      "ephemeral port",
+      "action_local_ip"
+    ],
+    "commands": [],
+    "problems": [
+      "The sending side could not be observed, so the check moved to the host's own process timeline",
+      "The inventory page showed a different IP than the one used at event time"
+    ],
+    "summary": "System (PID 4) carried only NetBIOS traffic. Local vs remote port showed direction, bucketing ephemeral ports cut 800+ rows to a few, and the host's own process timeline lined up with boot and logon. Closed as benign, with an unrelated remote access tool finding split into its own hunt.",
+    "url": ""
+  },
+  {
+    "id": "project-forgeops-system-netbios-branch-20261114",
+    "date": "2026-11-14",
+    "title": "Adding System and NetBIOS Branches to ForgeOps",
+    "platform": "Personal Project",
+    "category": "Web Development",
+    "tags": [
+      "soc-tooling",
+      "playbooks",
+      "xql"
+    ],
+    "concepts": [
+      "case-insensitive matching with regex",
+      "every step fits one screen"
+    ],
+    "terms": [
+      "ForgeOps",
+      "~=",
+      "(?i)",
+      "if()",
+      "to_string()"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Added System and NetBIOS branches to the Failed Connections flow, made hostname and process filters case-insensitive, and checked that every new step fits on one screen.",
+    "url": ""
   }
 ]
