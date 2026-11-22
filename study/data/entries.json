@@ -16096,5 +16096,848 @@
     "problems": [],
     "summary": "Added System and NetBIOS branches to the Failed Connections flow, made hostname and process filters case-insensitive, and checked that every new step fits on one screen.",
     "url": ""
+  },
+  {
+    "id": "triage-pua-installer-downloaded-installed-used-20261115",
+    "date": "2026-11-15",
+    "title": "PUA Installer Alert: Downloaded, Installed, or Actually Used?",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "edr",
+      "xql",
+      "pua",
+      "virustotal",
+      "telemetry-validation"
+    ],
+    "concepts": [
+      "Detected (Scanned) means a periodic scan found the file, not that it was blocked or just written",
+      "An empty process query only proves no execution once the host is confirmed to send process telemetry",
+      "A file event on a desktop shortcut can be a read by explorer.exe, not the moment it was created",
+      "File names chosen by VirusTotal submitters are not vendor verdicts"
+    ],
+    "terms": [
+      "WildFire",
+      "Generic.ml",
+      "DNDownloader",
+      "PUA",
+      "code signing",
+      "process start events",
+      "file events"
+    ],
+    "commands": [],
+    "problems": [
+      "The shortcut file event looked like an install time, but a process timeline showed Explorer and the browser were only rendering the desktop",
+      "The signer did not match the publisher I expected, so the ticket states it as unverified instead of guessing"
+    ],
+    "summary": "Investigated a malware alert on an Android emulator installer that the EDR only detected during a scan. VirusTotal labels pointed to an adware downloader (PUA), and process plus file telemetry showed the app had been installed earlier but never opened in the telemetry window.",
+    "url": ""
+  },
+  {
+    "id": "hunting-pua-fleet-scoping-file-events-20261115",
+    "date": "2026-11-15",
+    "title": "Scoping a PUA Across the Fleet with File Events",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "edr",
+      "xql",
+      "pua",
+      "scoping",
+      "file-events"
+    ],
+    "concepts": [
+      "Hunting by hash and by name across all hosts, not only the alerted one",
+      "Asset inventory agents that scan files leave file events that reveal installed software",
+      "The account profile on a host can change how a ticket should be framed"
+    ],
+    "terms": [
+      "file events",
+      "asset inventory agent",
+      "30-day lookback",
+      "comp count()"
+    ],
+    "commands": [],
+    "problems": [
+      "A 7-day window missed older installs, so the hunt was widened to 30 days"
+    ],
+    "summary": "Widened the PUA hunt from one host to the whole fleet and found the same emulator on two more machines, one of them a full install that the inventory agent had already been scanning for weeks. Wrote one ticket per host.",
+    "url": ""
+  },
+  {
+    "id": "docs-runbook-software-installed-vs-used-20261115",
+    "date": "2026-11-15",
+    "title": "Runbook: Checking If Software Was Only Downloaded, Installed, or Used",
+    "platform": "Work",
+    "category": "Documentation",
+    "tags": [
+      "documentation",
+      "runbooks",
+      "playbooks",
+      "pua"
+    ],
+    "concepts": [
+      "turning a closed case into a reusable technique",
+      "extending an existing playbook instead of making a new one"
+    ],
+    "terms": [
+      "runbook",
+      "playbook",
+      "Detected (Scanned)",
+      "PUA"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Turned the emulator case into a new runbook for proving whether software was only downloaded, installed, or actually used, and added a PUA group plus Detected (Scanned) handling to the existing WildFire Malware playbook.",
+    "url": ""
+  },
+  {
+    "id": "triage-bot-comment-spam-web-logs-20261115",
+    "date": "2026-11-15",
+    "title": "Telling Bot Comment Spam Apart from an Attack",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "web-logs",
+      "triage",
+      "spam",
+      "false-positive"
+    ],
+    "concepts": [
+      "known spam template text with deliberate typos to dodge filters",
+      "no payload and no link means no exploit attempt",
+      "verify with response code, source IP volume, and follow-up requests before closing"
+    ],
+    "terms": [
+      "comment spam",
+      "GET request",
+      "response code"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Triaged a suspicious request to a comment endpoint and confirmed it was bot spam, not an attack, then listed the checks needed before closing it.",
+    "url": ""
+  },
+  {
+    "id": "hunting-remote-access-tool-dll-hash-correlation-20261117",
+    "date": "2026-11-17",
+    "title": "Linking a Loose DLL to a Remote Access Tool by Hash",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "edr",
+      "remote-access-tool",
+      "hash-correlation",
+      "policy-violation"
+    ],
+    "concepts": [
+      "The file path had no tool name, so attribution came from matching the SHA256 to earlier cases",
+      "A backup copy of a system drive can carry a portable remote access tool",
+      "A scan-time detection cannot prove the tool was ever run"
+    ],
+    "terms": [
+      "SHA256",
+      "gcapi.dll",
+      "AnyDesk",
+      "Detected (Scanned)",
+      "CVE"
+    ],
+    "commands": [],
+    "problems": [
+      "The helpdesk responder rejected the ticket with HTTP 400 because double quotes in the text broke the JSON string, so ticket text now avoids quotes and backslashes"
+    ],
+    "summary": "Matched a DLL found in a backup folder to a known remote access tool component by hash, wrote the threat hunting ticket with CVE context for old versions, and raised a removal request.",
+    "url": ""
+  },
+  {
+    "id": "triage-torrent-client-browser-open-blocked-20261118",
+    "date": "2026-11-18",
+    "title": "Torrent Client PUA: From Browser Open to Blocked Execution",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "edr",
+      "xql",
+      "pua",
+      "torrent",
+      "containment"
+    ],
+    "concepts": [
+      "A Chromium scoped_dir temp path means the user clicked Open in the download list",
+      "Same hash for the .tmp, the cached copy, and the exe means one file",
+      "A valid signature from the real publisher points to PUA, not targeted malware",
+      "Check child processes and network activity before closing"
+    ],
+    "terms": [
+      "scoped_dir",
+      "WildFire",
+      "hash block",
+      "endpoint scan",
+      "PUA"
+    ],
+    "commands": [],
+    "problems": [
+      "Held the case open after containment so the next steps could be agreed with the team instead of closing it alone"
+    ],
+    "summary": "Traced a torrent client launched straight from the browser, confirmed the EDR blocked its only execution with no child process or network activity, ran an endpoint scan and blocked the hash, then escalated for direction.",
+    "url": ""
+  },
+  {
+    "id": "hunting-p2p-clients-endpoint-firewall-sweep-20261118",
+    "date": "2026-11-18",
+    "title": "Fleet Sweep for P2P Clients from Endpoint and Firewall Logs",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "xql",
+      "aql",
+      "firewall",
+      "p2p",
+      "sweep"
+    ],
+    "concepts": [
+      "An endpoint sweep only covers hosts that run the agent",
+      "Firewall application categories catch P2P traffic without guessing app names",
+      "A high count of distinct destination IPs is a torrent signature",
+      "Exclude guest segments so personal devices do not drown the results"
+    ],
+    "terms": [
+      "application control",
+      "appcat P2P",
+      "COUNT(DISTINCT destinationip)",
+      "utmaction"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Followed the torrent case with a sweep: first on endpoints, then on firewall logs by application category, so hosts outside endpoint coverage were checked too.",
+    "url": ""
+  },
+  {
+    "id": "hunting-remote-access-firewall-appctrl-ad-logon-20261118",
+    "date": "2026-11-18",
+    "title": "Attributing Remote Access Sessions with Firewall App Control and AD Logons",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "aql",
+      "firewall",
+      "active-directory",
+      "remote-access-tool",
+      "attribution"
+    ],
+    "concepts": [
+      "Hunting the Remote.Access application category instead of one tool name",
+      "Daily sessions during work hours over several days point to real use",
+      "Mapping a source IP to a user through logon events (4624 and Kerberos)",
+      "Shared generic accounts weaken attribution"
+    ],
+    "terms": [
+      "Remote.Access",
+      "Event ID 4624",
+      "Kerberos",
+      "source IP attribution"
+    ],
+    "commands": [],
+    "problems": [
+      "Firewall logs only give an IP, so the user had to come from a second log source"
+    ],
+    "summary": "Hunted remote access apps in firewall logs, picked the most active hosts, and identified their users from domain logon events. Filed the threat hunting ticket and a removal request.",
+    "url": ""
+  },
+  {
+    "id": "vuln-linux-kernel-bpf-verifier-precision-20261118",
+    "date": "2026-11-18",
+    "title": "Linux Kernel CVE Recommendation (BPF Verifier Precision Tracking)",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "vulnerability-management",
+      "linux-kernel",
+      "ebpf",
+      "patching"
+    ],
+    "concepts": [
+      "local-only bug that needs the ability to load BPF programs",
+      "unprivileged BPF is disabled by default on Ubuntu",
+      "a kernel update needs a reboot to take effect"
+    ],
+    "terms": [
+      "CVE-2026-98084",
+      "BPF verifier",
+      "bpf_loop",
+      "unprivileged_bpf_disabled",
+      "HWE kernel"
+    ],
+    "commands": [
+      "sudo pro fix CVE-2026-98084",
+      "sysctl kernel.unprivileged_bpf_disabled"
+    ],
+    "problems": [
+      "The advisory had no severity or CVSS, so those fields were left out instead of guessed"
+    ],
+    "summary": "Wrote an English patch recommendation for a BPF verifier bug: affected kernel flavors, fixed versions, impact, and the unprivileged BPF safeguard.",
+    "url": ""
+  },
+  {
+    "id": "course-cpts-prep-roadmap-thm-htb-20261118",
+    "date": "2026-11-18",
+    "title": "Building a CPTS Prep Roadmap (TryHackMe, then Hack The Box)",
+    "platform": "Self-study",
+    "category": "Learning / Research",
+    "tags": [
+      "cpts",
+      "study-planning",
+      "tryhackme",
+      "hackthebox"
+    ],
+    "concepts": [
+      "ordering boxes by phase: Linux and web first, then Windows, pivoting, and AD",
+      "mapping each box to the CPTS skill it trains"
+    ],
+    "terms": [
+      "CPTS",
+      "Pivoting & Tunneling",
+      "Linux PrivEsc",
+      "Active Directory"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Built a 44-box practice roadmap for CPTS, TryHackMe first and Hack The Box after, with each box mapped to CPTS skill areas and tracked in a spreadsheet.",
+    "url": ""
+  },
+  {
+    "id": "thm-overpass-cookie-bypass-hosts-hijack-20261118",
+    "date": "2026-11-18",
+    "title": "Overpass: Cookie Auth Bypass to Root via Cron Hostname Hijack",
+    "platform": "TryHackMe",
+    "category": "Web Exploitation",
+    "tags": [
+      "broken-auth",
+      "cookie",
+      "ssh-key",
+      "password-cracking",
+      "cron",
+      "linux-privesc",
+      "cpts-prep"
+    ],
+    "concepts": [
+      "Read the login JavaScript: if the session is only checked by cookie presence, forge the cookie",
+      "Crack an encrypted SSH key with ssh2john and john",
+      "A root cron job that pipes curl to bash by hostname, plus a world-writable /etc/hosts, means name resolution can be hijacked for root RCE",
+      "Revert changes after rooting, like a real engagement"
+    ],
+    "terms": [
+      "broken authentication",
+      "ssh2john",
+      "cron",
+      "/etc/hosts",
+      "rot47"
+    ],
+    "commands": [
+      "ssh2john id_rsa > key.hash",
+      "john --wordlist=rockyou.txt key.hash",
+      "sudo python3 -m http.server 80",
+      "nc -lvnp 4444"
+    ],
+    "problems": [
+      "Hydra marked every combo as valid because the failure string was wrong, so the real response was checked with curl first",
+      "sed -i fails on /etc/hosts for a non-root user because it needs write access to /etc, while nano writes to the file directly"
+    ],
+    "summary": "First box of the CPTS roadmap. Forged the session cookie to get past the login, cracked the leaked SSH key, then pointed the cron job's hostname to my machine through /etc/hosts and served a reverse shell script to get root.",
+    "url": ""
+  },
+  {
+    "id": "triage-wmi-process-blocks-authenticated-scan-20261119",
+    "date": "2026-11-19",
+    "title": "WMI Process Blocks Traced to an Authenticated Vulnerability Scan",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "edr",
+      "xql",
+      "wmi",
+      "vulnerability-scanner",
+      "false-positive"
+    ],
+    "concepts": [
+      "The CGO is the root of the chain, not the blocked process",
+      "Authenticated Windows scans run their checks over WMI",
+      "Same host and same minute as an already confirmed security testing case",
+      "Write the closure so it stays accurate without fields not yet checked"
+    ],
+    "terms": [
+      "WmiPrvSE.exe",
+      "DcomLaunch",
+      "CGO",
+      "GVM",
+      "Prevented (Blocked)"
+    ],
+    "commands": [],
+    "problems": [
+      "The first screenshot showed only the parent, so the child process had to be pulled with a query"
+    ],
+    "summary": "Investigated repeated blocked process creations from WmiPrvSE on a database server and tied them to an authenticated vulnerability scan that ran at the same time, then closed it as security testing.",
+    "url": ""
+  },
+  {
+    "id": "hunting-autodiscover-flood-user-enumeration-20261119",
+    "date": "2026-11-19",
+    "title": "Autodiscover Request Flood: User Enumeration, Not Credential Spray",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "aql",
+      "web-logs",
+      "reconnaissance",
+      "user-enumeration"
+    ],
+    "concepts": [
+      "Hundreds of single-use rotating IPs with one identical Java user agent",
+      "Requests guessing email address formats point to enumeration, not password attempts",
+      "Answer a heated debate with exported data instead of opinions"
+    ],
+    "terms": [
+      "/autodiscover",
+      "user enumeration",
+      "credential spray",
+      "user agent",
+      "custom event property"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Analyzed a flood of tickets from /autodiscover requests and showed from the exported logs that it was user enumeration recon, not a credential spray.",
+    "url": ""
+  },
+  {
+    "id": "vuln-nginx-cve-precondition-mapping-20261119",
+    "date": "2026-11-19",
+    "title": "Mapping a Public Web Host Against an nginx CVE's Preconditions",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "vulnerability-management",
+      "nginx",
+      "http2",
+      "xql",
+      "asset-mapping"
+    ],
+    "concepts": [
+      "Check the CVE preconditions (HTTP/2 enabled) before worrying about versions",
+      "Resolve the public hostname to its backend host through the EDR endpoint dataset",
+      "Match the query time range to the data, or empty results mean nothing"
+    ],
+    "terms": [
+      "CVE-2026-123007",
+      "HTTP/2",
+      "DevTools protocol column",
+      "curl --resolve",
+      "endpoints dataset"
+    ],
+    "commands": [],
+    "problems": [
+      "Field names that work in docs were invalid in this tenant, so the correct ones had to be found first",
+      "A 1-day time range returned false empty results"
+    ],
+    "summary": "Mapped a public web host to the nginx2root preconditions, confirmed HTTP/2 from the browser, and tracked down the backend host through EDR data for the threat hunting ticket.",
+    "url": ""
+  },
+  {
+    "id": "triage-fp-dev-tool-parser-agent-hash-update-20261119",
+    "date": "2026-11-19",
+    "title": "False Positive Triage: A Dev Tool's Parser and an Agent Hash Update",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "edr",
+      "false-positive",
+      "triage",
+      "powershell"
+    ],
+    "concepts": [
+      "An AI coding tool spawning PowerShell to parse commands can look like malicious process creation",
+      "A management agent flagged on many hosts after a hash change on one day points to a coordinated update"
+    ],
+    "terms": [
+      "Malicious Process Creation",
+      "PowerShell",
+      "endpoint management agent",
+      "hash change"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Triaged two noisy alerts: a coding assistant's PowerShell activity and a management agent flagged after an update. Both looked like false positives, and the first was escalated for confirmation.",
+    "url": ""
+  },
+  {
+    "id": "vuln-linux-kernel-bpf-percpu-array-20261119",
+    "date": "2026-11-19",
+    "title": "Linux Kernel CVE Recommendation (BPF Percpu Array Map)",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "vulnerability-management",
+      "linux-kernel",
+      "ebpf",
+      "patching"
+    ],
+    "concepts": [
+      "a wrong map_meta_equal check let an inner map skip the max_entries check",
+      "interim mitigation: disable unprivileged BPF and restrict BPF capabilities",
+      "vendors can score the same CVE differently"
+    ],
+    "terms": [
+      "CVE-2026-98376",
+      "percpu array",
+      "map_meta_equal",
+      "CAP_BPF",
+      "kernel.unprivileged_bpf_disabled",
+      "CVSS"
+    ],
+    "commands": [
+      "sysctl -w kernel.unprivileged_bpf_disabled=1"
+    ],
+    "problems": [
+      "Affected versions differ per distro, so the recommendation cross-checked Debian, SUSE, and Amazon Linux trackers"
+    ],
+    "summary": "Wrote an English recommendation for a BPF out-of-bounds bug: CVSS, affected kernels, patching or live patching, interim mitigations, and monitoring.",
+    "url": ""
+  },
+  {
+    "id": "vuln-linux-kernel-ceph-mdsmap-bounds-20261121",
+    "date": "2026-11-21",
+    "title": "Linux Kernel CVE Recommendation (Ceph MDS Map Bounds Check)",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "vulnerability-management",
+      "linux-kernel",
+      "ceph",
+      "patching"
+    ],
+    "concepts": [
+      "a rank count from the network was used to walk a fixed-size bitmap",
+      "the monitor connection is unauthenticated in legacy msgr mode"
+    ],
+    "terms": [
+      "Ceph",
+      "mdsmap",
+      "CEPH_MAX_MDS",
+      "KASAN",
+      "stack-out-of-bounds"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Wrote a concise English recommendation for a Ceph client kernel bug where a monitor could announce more MDS ranks than the kernel's bitmap holds.",
+    "url": ""
+  },
+  {
+    "id": "detection-reviewing-url-path-detection-list-20261121",
+    "date": "2026-11-21",
+    "title": "Reviewing a URL Path Detection List in the SIEM",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "detection-engineering",
+      "siem",
+      "regex",
+      "false-positive"
+    ],
+    "concepts": [
+      "Group the paths by what they hunt: config leaks, product CVE paths, injection payloads",
+      "Generic paths like health checks and SSO endpoints are false positive magnets",
+      "Query string entries only match if the parsed property includes the query string",
+      "A request-only rule cannot tell a probe from a hit, so check the status code"
+    ],
+    "terms": [
+      "building block",
+      "regex",
+      "URL encoding",
+      "query string",
+      "status code"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Broke down a URL path detection list into what each group is looking for and noted where it is prone to noise or misses, plus a quick way to triage hits by status code.",
+    "url": ""
+  },
+  {
+    "id": "vuln-linux-kernel-sctp-uaf-20261122",
+    "date": "2026-11-22",
+    "title": "Linux Kernel CVE Recommendation (SCTP Use-After-Free)",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "vulnerability-management",
+      "linux-kernel",
+      "sctp",
+      "patching"
+    ],
+    "concepts": [
+      "a chunk moved to another transport kept a pointer to the old one, which could be freed",
+      "check whether SCTP is even loaded before setting priority",
+      "temporary mitigation: block the sctp module on hosts that do not need it"
+    ],
+    "terms": [
+      "CVE-2026-74588",
+      "SCTP",
+      "use-after-free",
+      "ASCONF",
+      "modprobe"
+    ],
+    "commands": [
+      "sudo pro fix CVE-2026-74588",
+      "uname -r",
+      "echo \"install sctp /bin/true\" | sudo tee /etc/modprobe.d/disable-sctp.conf"
+    ],
+    "problems": [
+      "The pasted advisory was cut off, so the last kernel flavor was left out instead of guessing its fixed version"
+    ],
+    "summary": "Wrote an English recommendation for an SCTP use-after-free: fixed versions per kernel flavor, reboot and verify, a module-block mitigation, and priority by SCTP exposure.",
+    "url": ""
+  },
+  {
+    "id": "thm-gamezone-sqli-ssh-tunnel-webmin-20261122",
+    "date": "2026-11-22",
+    "title": "Game Zone: SQLi to Root via SSH Tunnel and Webmin RCE",
+    "platform": "TryHackMe",
+    "category": "Web Exploitation",
+    "tags": [
+      "sqli",
+      "union-based",
+      "auth-bypass",
+      "password-cracking",
+      "ssh-tunneling",
+      "credential-reuse",
+      "rce",
+      "linux-privesc",
+      "cpts-prep"
+    ],
+    "concepts": [
+      "Authentication bypass with SQLi in the login form",
+      "UNION-based SQL injection to dump data",
+      "Finding a local service blocked by the firewall with ss -tulnp",
+      "SSH local port forward (-L) to reach it",
+      "Credential reuse between services",
+      "CVE-2012-2982 command injection in Webmin show.cgi (Perl open with a pipe)",
+      "Manual reverse shell without Metasploit"
+    ],
+    "terms": [
+      "UNION SELECT",
+      "information_schema",
+      "ORDER BY",
+      "local port forward",
+      "Webmin 1.580",
+      "CVE-2012-2982"
+    ],
+    "commands": [
+      "' or 1 -- -",
+      "' UNION SELECT 1,2,3-- -",
+      "john --format=raw-sha256 --wordlist=rockyou.txt hash.txt",
+      "ssh -L 10000:localhost:10000 agent47@gamezone.thm",
+      "curl -s 'http://localhost:10000/file/show.cgi/bin/abc|<cmd>|' -b 'sid=<sid>'"
+    ],
+    "problems": [
+      "feroxbuster kept pausing because pressing Enter opened the Scan Management Menu",
+      "Did the SQLi with sqlmap first, then redid it by hand to understand UNION injection",
+      "Learned to tell -L, -R, and -D apart by who opens the listener"
+    ],
+    "summary": "Web to root: SQLi login bypass, UNION SQLi to dump a SHA256 hash, offline crack, SSH, then an SSH local port forward to a firewalled Webmin 1.580 where credential reuse and CVE-2012-2982 gave command execution as root. Wrote a markdown writeup.",
+    "url": ""
+  },
+  {
+    "id": "thm-mustacchio-xxe-ssh-key-path-hijack-20261122",
+    "date": "2026-11-22",
+    "title": "Mustacchio: XXE to SSH Key and SUID PATH Hijacking",
+    "platform": "TryHackMe",
+    "category": "Web Exploitation",
+    "tags": [
+      "xxe",
+      "sqlite",
+      "password-cracking",
+      "ssh-key",
+      "passphrase-crack",
+      "suid",
+      "path-hijacking",
+      "linux-privesc",
+      "cpts-prep"
+    ],
+    "concepts": [
+      "Content discovery finding a backup file in the web root",
+      "Identify a file by its content with file, not by its extension",
+      "XXE external entity to read local files",
+      "The entity has to sit in an XML element that gets reflected",
+      "Crack an SSH key passphrase with ssh2john",
+      "A custom SUID binary calling a command without its full path",
+      "PATH hijacking for privilege escalation"
+    ],
+    "terms": [
+      "XXE",
+      "DOCTYPE",
+      "ENTITY SYSTEM",
+      "SQLite",
+      "SHA1",
+      "ssh2john",
+      "SUID",
+      "PATH"
+    ],
+    "commands": [
+      "file users.bak",
+      "sqlite3 users.bak 'SELECT * FROM users;'",
+      "john --format=raw-sha1 --wordlist=rockyou.txt hash.txt",
+      "ssh2john barry_id_rsa > key.hash",
+      "echo '/bin/bash -p' > tail; export PATH=/tmp:$PATH"
+    ],
+    "problems": [
+      "First injected XXE into a contact page that turned out to be static",
+      "Put the entity in an element that was not reflected",
+      "The browser stripped newlines from the SSH key, so it had to come from the raw response in Burp",
+      "Typo 2</dev/null instead of 2>/dev/null"
+    ],
+    "summary": "Found a SQLite backup with an admin SHA1 hash, logged into the admin panel, used XXE in the comment form to read a user's SSH key, cracked its passphrase, then rooted through a SUID binary that calls tail without a full path. Wrote a markdown writeup.",
+    "url": ""
+  },
+  {
+    "id": "thm-ultratech-api-command-injection-docker-20261122",
+    "date": "2026-11-22",
+    "title": "UltraTech: API Command Injection and Docker Group Escape",
+    "platform": "TryHackMe",
+    "category": "Web Exploitation",
+    "tags": [
+      "api-enum",
+      "command-injection",
+      "blacklist-bypass",
+      "sqlite",
+      "password-cracking",
+      "credential-reuse",
+      "docker",
+      "privesc",
+      "cpts-prep"
+    ],
+    "concepts": [
+      "Frontend JS leaking backend API endpoints",
+      "Command injection in a ping parameter",
+      "Bypassing a blacklist filter with a newline (%0A)",
+      "Reading a SQLite file without the sqlite3 client",
+      "Credential reuse from the app to SSH and FTP",
+      "Privilege escalation through docker group membership by mounting the host root"
+    ],
+    "terms": [
+      "command injection",
+      "blacklist filter",
+      "newline injection",
+      "MD5",
+      "docker group",
+      "chroot"
+    ],
+    "commands": [
+      "curl -s 'http://ultratech.thm:8081/ping?ip=127.0.0.1%0Aid'",
+      "john --format=raw-md5 --wordlist=rockyou.txt hash.txt",
+      "docker run -v /:/mnt --rm -it bash chroot /mnt bash"
+    ],
+    "problems": [
+      "The filter silently stripped ;, & and |, but the developer forgot the newline",
+      "The box had no internet, so the docker escape had to use a local image"
+    ],
+    "summary": "An API endpoint found in frontend JS had command injection behind a blacklist that missed newlines. Dumped and cracked an MD5 hash, reused it for SSH, then escaped to root through docker group membership. Wrote a markdown writeup.",
+    "url": ""
+  },
+  {
+    "id": "thm-road-idor-upload-mongodb-ld-preload-20261122",
+    "date": "2026-11-22",
+    "title": "Road: IDOR, File Upload, MongoDB, and LD_PRELOAD",
+    "platform": "TryHackMe",
+    "category": "Web Exploitation",
+    "tags": [
+      "idor",
+      "broken-access-control",
+      "file-upload",
+      "mongodb",
+      "no-auth-db",
+      "credential-reuse",
+      "ld-preload",
+      "sudo",
+      "privesc",
+      "cpts-prep"
+    ],
+    "concepts": [
+      "IDOR in a password reset feature",
+      "The server trusted a username parameter from the request instead of the session",
+      "Unrestricted file upload for a webshell",
+      "MongoDB on localhost without authentication",
+      "sudo env_keep+=LD_PRELOAD to load a shared library as root"
+    ],
+    "terms": [
+      "IDOR",
+      "Broken Access Control",
+      "unrestricted upload",
+      "MongoDB",
+      "LD_PRELOAD",
+      "_init()",
+      "env_keep"
+    ],
+    "commands": [
+      "grep -rniE 'mysqli|mongo|password' /var/www/html/v2 --include=*.php",
+      "gcc -fPIC -shared -nostartfiles -o /tmp/root.so /tmp/root.c",
+      "sudo LD_PRELOAD=/tmp/root.so /usr/bin/sky_backup_utility"
+    ],
+    "problems": [
+      "mysql -p followed by a space made the next word read as the database name",
+      "root.so made with nano was plain text, not an ELF (invalid ELF header)"
+    ],
+    "summary": "Took over the admin account through an IDOR in password reset, uploaded a PHP shell, found credentials in an unauthenticated local MongoDB, then got root with a shared library loaded through a sudo rule that keeps LD_PRELOAD. Wrote a markdown writeup.",
+    "url": ""
+  },
+  {
+    "id": "thm-dailybugle-joomla-sqli-sudo-yum-20261122",
+    "date": "2026-11-22",
+    "title": "Daily Bugle: Joomla SQLi and sudo yum (GTFOBins)",
+    "platform": "TryHackMe",
+    "category": "Web Exploitation",
+    "tags": [
+      "joomla",
+      "cve-2017-8917",
+      "sqli",
+      "error-based",
+      "bcrypt",
+      "password-cracking",
+      "credential-reuse",
+      "gtfobins",
+      "sudo-yum",
+      "privesc",
+      "cpts-prep"
+    ],
+    "concepts": [
+      "Identify the CMS version from its manifest XML before exploiting",
+      "CVE-2017-8917 SQL injection in com_fields",
+      "Injection in an ORDER BY clause cannot use UNION",
+      "Error-based SQLi with updatexml",
+      "Editing a Joomla template as admin for RCE",
+      "The DB password in configuration.php reused by a system user",
+      "sudo yum with a plugin init_hook as a path to root (GTFOBins)"
+    ],
+    "terms": [
+      "Joomla 3.7.0",
+      "CVE-2017-8917",
+      "com_fields",
+      "updatexml",
+      "ORDER BY",
+      "bcrypt",
+      "configuration.php",
+      "GTFOBins",
+      "yum plugin"
+    ],
+    "commands": [
+      "curl -s http://dailybugle.thm/administrator/manifests/files/joomla.xml | grep version",
+      "curl -s -g 'http://dailybugle.thm/index.php?option=com_fields&view=fields&layout=modal&list[fullordering]=updatexml(1,concat(0x7e,database(),0x7e),1)'",
+      "john --wordlist=rockyou.txt hash.txt",
+      "sudo yum -c $TF/x --enableplugin=y"
+    ],
+    "problems": [
+      "Injection in ORDER BY cannot UNION, so it had to be error-based with updatexml",
+      "curl needed -g so the brackets in list[fullordering] were not treated as globbing",
+      "bcrypt cracks slowly compared to MD5"
+    ],
+    "summary": "First Hard-rated box. Joomla 3.7.0 error-based SQLi (CVE-2017-8917) dumped a bcrypt admin hash, cracked offline. Edited a template for a PHP shell, reused the DB password from configuration.php for SSH, then got root through sudo yum with a malicious plugin. Wrote a markdown writeup.",
+    "url": ""
   }
 ]
