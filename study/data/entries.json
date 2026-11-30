@@ -16939,5 +16939,794 @@
     ],
     "summary": "First Hard-rated box. Joomla 3.7.0 error-based SQLi (CVE-2017-8917) dumped a bcrypt admin hash, cracked offline. Edited a template for a PHP shell, reused the DB password from configuration.php for SSH, then got root through sudo yum with a malicious plugin. Wrote a markdown writeup.",
     "url": ""
+  },
+  {
+    "id": "hunting-unsigned-user-path-exec-linux-20261123",
+    "date": "2026-11-23",
+    "title": "Unsigned Execution from User-Writable Paths, Extended to Linux",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "xql",
+      "cortex-xdr",
+      "unsigned-binary",
+      "linux",
+      "detection-engineering"
+    ],
+    "concepts": [
+      "Hunting unsigned or untrusted-signer processes started from user-writable folders",
+      "Windows path patterns do not carry over to Linux, so Linux needs its own list (/tmp, /dev/shm, /var/tmp, home directories)",
+      "Grouping by hash and host count to separate one-off binaries from fleet-wide software"
+    ],
+    "terms": [
+      "PROCESS_START",
+      "signature vendor",
+      "user-writable path",
+      "/dev/shm"
+    ],
+    "commands": [
+      "config timeframe = 7d | dataset = xdr_data | filter event_type = ENUM.PROCESS and event_sub_type = ENUM.PROCESS_START",
+      "| comp count_distinct(hostname) as host_count, count() as exec_count by child_sha256"
+    ],
+    "problems": [
+      "The original query only matched Windows drive letters and Windows folders, so Linux endpoints never showed up"
+    ],
+    "summary": "Extended an XQL hunt for unsigned execution from user-writable paths so it also covers Linux endpoints, then aliased the output fields for readability. The hunt was later dropped in favor of an Active Directory hunt.",
+    "url": ""
+  },
+  {
+    "id": "hunting-ad-password-spray-aql-20261123",
+    "date": "2026-11-23",
+    "title": "Active Directory Hunt: Password Spray Detection in AQL",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "qradar",
+      "aql",
+      "active-directory",
+      "password-spray",
+      "windows-security-log"
+    ],
+    "concepts": [
+      "Brute force is many attempts on one user, password spray is one source trying many users a few times each",
+      "Counting distinct usernames per source instead of raw failure count",
+      "Checking which Windows Security events actually reach the SIEM before writing detections",
+      "Expected noise: VPN gateways, NAT, Exchange or ADFS, and events with empty source IP"
+    ],
+    "terms": [
+      "4625",
+      "4771",
+      "4776",
+      "password spray",
+      "Kerberos pre-auth",
+      "0xC0000064"
+    ],
+    "commands": [
+      "SELECT sourceip, UNIQUECOUNT(username) AS user_count, COUNT(*) AS fail_count FROM events WHERE \"EventID\" IN ('4625','4771') GROUP BY sourceip HAVING user_count >= 10 LAST 7 DAYS"
+    ],
+    "problems": [
+      "4776 mixes successful and failed logons, so it was left out to keep the counts honest"
+    ],
+    "summary": "Started an Active Directory threat hunt: verified which Windows Security events are collected, then wrote an AQL password spray detection that counts distinct failed usernames per source, with notes on expected noise and what looks truly suspicious.",
+    "url": ""
+  },
+  {
+    "id": "thm-internal-wordpress-jenkins-pwnkit-20261124",
+    "date": "2026-11-24",
+    "title": "Internal: WordPress Enumeration, Jenkins, and PwnKit",
+    "platform": "TryHackMe",
+    "category": "Web Exploitation",
+    "tags": [
+      "wordpress",
+      "wpscan",
+      "jenkins",
+      "docker",
+      "pwnkit",
+      "cve-2021-4034",
+      "linux-privesc",
+      "cpts-prep"
+    ],
+    "concepts": [
+      "Point wpscan at the real WordPress path, not a guessed one",
+      "Mixed plugin detection finds more than the passive default",
+      "Folders cannot be fetched with wget, so pack them with tar first",
+      "No gcc on the target, so use a precompiled exploit binary",
+      "Two separate routes to root on the same box"
+    ],
+    "terms": [
+      "wpscan",
+      "plugins-detection",
+      "Jenkins",
+      "PwnKit",
+      "CVE-2021-4034",
+      "pkexec"
+    ],
+    "commands": [
+      "wpscan --update",
+      "wpscan --url http://internal.thm/blog/ --plugins-detection mixed --api-token <token>",
+      "tar czf exploit.tar.gz CVE-2021-4034-main"
+    ],
+    "problems": [
+      "A typo in the folder name (CVE-2021-main instead of CVE-2021-4034-main) broke the transfer",
+      "The target had no gcc, so the source exploit could not be compiled there"
+    ],
+    "summary": "Enumerated WordPress with wpscan, got root first through Jenkins running in an internal Docker container, then again through PwnKit (CVE-2021-4034) with a precompiled binary. Added blue team detection ideas for a purple team writeup.",
+    "url": ""
+  },
+  {
+    "id": "triage-auto-isolation-unsigned-tool-telegram-20261125",
+    "date": "2026-11-25",
+    "title": "Root Cause of an EDR Auto-Isolation: Unsigned In-House Tool Calling Telegram API",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "auto-isolation",
+      "data-exfiltration-alert",
+      "unsigned-binary",
+      "root-cause-analysis"
+    ],
+    "concepts": [
+      "An unsigned in-house automation binary that talks to api.telegram.org looks exactly like exfiltration to the EDR",
+      "Separating what triggered the alert from what triggered the isolation",
+      "Ruling out a hypothesis (a rebuild of the tool) with data instead of assuming it",
+      "The alerts dataset uses different field names from xdr_data"
+    ],
+    "terms": [
+      "Data Exfiltration",
+      "automation rule",
+      "isolation",
+      "alerts dataset",
+      "unsigned"
+    ],
+    "commands": [
+      "dataset = alerts | filter alert_name contains \"Data Exfiltration\""
+    ],
+    "problems": [
+      "My first guess that a rebuild of the tool caused the isolation was wrong and was corrected with the data",
+      "Some of the configuration that decides isolation was outside my access, so that part was handed to the owner"
+    ],
+    "summary": "Traced why an internal server was auto-isolated: an unsigned in-house automation tool calling the Telegram API raised a daily Data Exfiltration alert, and an automation rule acted on it. Documented the root cause and handed the remaining question to the rule owner.",
+    "url": ""
+  },
+  {
+    "id": "triage-cryptominer-alert-inbound-stratum-probe-20261125",
+    "date": "2026-11-25",
+    "title": "Cryptominer Alert on a Web Server: Inbound Stratum Probe, Not Mining",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "qradar",
+      "cryptominer",
+      "xmrig",
+      "stratum",
+      "connection-direction",
+      "false-positive"
+    ],
+    "concepts": [
+      "A Cryptominers Protection alert can fire on an inbound scanner probe, not only on a local miner",
+      "Connection direction decides the verdict: STREAM_ACCEPT is inbound, STREAM_CONNECT is outbound",
+      "Correlating the same source in the SIEM showed it scanning many public IPs and ports, which is scanner behavior"
+    ],
+    "terms": [
+      "XMRig",
+      "stratum",
+      "NETWORK_STREAM_CONNECT",
+      "NETWORK_STREAM_ACCEPT",
+      "event_sub_type"
+    ],
+    "commands": [
+      "| alter conn_type = if(event_sub_type = ENUM.NETWORK_STREAM_ACCEPT, \"inbound\", if(event_sub_type = ENUM.NETWORK_STREAM_CONNECT, \"outbound\", \"other\"))"
+    ],
+    "problems": [
+      "event_sub_type comes back as numbers, so the enum names had to be checked through autocomplete",
+      "A senior read the event as outbound, so the direction had to be proven with data"
+    ],
+    "summary": "Closed a Cryptominers Protection alert on a public web server as a false positive: the traffic was an inbound XMRig stratum probe from an internet scanner, proven with XQL connection direction and SIEM correlation of the scanner's wider sweep.",
+    "url": ""
+  },
+  {
+    "id": "triage-remote-access-tool-dll-alert-mth-20261125",
+    "date": "2026-11-25",
+    "title": "Remote Access Tool DLL Alerts Turned into Threat Hunting Tickets",
+    "platform": "Work",
+    "category": "Documentation",
+    "tags": [
+      "cortex-xdr",
+      "anydesk",
+      "remote-access",
+      "pua",
+      "ticketing"
+    ],
+    "concepts": [
+      "Same DLL hash on two hosts means one write-up structure can cover both",
+      "Installed (Program Files) versus portable copies need different follow-up",
+      "Turning an alert into a hunting ticket plus a helpdesk removal task"
+    ],
+    "terms": [
+      "AnyDesk",
+      "gcapi.dll",
+      "hash exception",
+      "PUA"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Wrote threat hunting tickets and helpdesk tasks for two AnyDesk gcapi.dll alerts on separate endpoints, keeping the wording consistent with earlier remote access tool cases.",
+    "url": ""
+  },
+  {
+    "id": "vuln-linux-kernel-cve-2024-35863-20261125",
+    "date": "2026-11-25",
+    "title": "Linux Kernel CVE Recommendation (CVE-2024-35863)",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "vulnerability-management",
+      "linux-kernel",
+      "patching"
+    ],
+    "concepts": [
+      "Recommendation format: fix, reboot, verify, and when the risk actually applies"
+    ],
+    "terms": [
+      "CVE-2024-35863",
+      "kernel update"
+    ],
+    "commands": [
+      "sudo pro fix CVE-2024-35863",
+      "uname -r"
+    ],
+    "problems": [],
+    "summary": "Wrote an English remediation recommendation for CVE-2024-35863 from a cloud vulnerability scanner finding.",
+    "url": ""
+  },
+  {
+    "id": "vuln-linux-kernel-ip6-tunnel-20261126",
+    "date": "2026-11-26",
+    "title": "Linux Kernel CVE Recommendation (ip6_tunnel)",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "vulnerability-management",
+      "linux-kernel",
+      "ipv6",
+      "patching"
+    ],
+    "concepts": [
+      "Prioritize by whether the vulnerable module is actually in use on the host"
+    ],
+    "terms": [
+      "CVE-2026-43037",
+      "ip6_tunnel"
+    ],
+    "commands": [
+      "lsmod | grep ip6_tunnel",
+      "sudo pro fix CVE-2026-43037"
+    ],
+    "problems": [],
+    "summary": "Wrote a concise English recommendation for a Linux kernel ip6_tunnel vulnerability, with reference links.",
+    "url": ""
+  },
+  {
+    "id": "vuln-linux-kernel-sunrpc-gss-proxy-20261126",
+    "date": "2026-11-26",
+    "title": "Linux Kernel CVE Recommendation (SUNRPC gss-proxy)",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "vulnerability-management",
+      "linux-kernel",
+      "sunrpc",
+      "nfs",
+      "patching"
+    ],
+    "concepts": [
+      "Exposure depends on whether NFS with Kerberos (gss-proxy) is used"
+    ],
+    "terms": [
+      "CVE-2026-99355",
+      "SUNRPC",
+      "gss-proxy"
+    ],
+    "commands": [
+      "sudo pro fix CVE-2026-99355"
+    ],
+    "problems": [],
+    "summary": "Wrote a concise English recommendation for a Linux kernel SUNRPC gss-proxy vulnerability, with reference links.",
+    "url": ""
+  },
+  {
+    "id": "cloud-gcp-service-account-key-finding-20261126",
+    "date": "2026-11-26",
+    "title": "Cloud Security Finding: GCP Service Account Key",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "gcp",
+      "security-command-center",
+      "service-account",
+      "iam",
+      "cloud-security"
+    ],
+    "concepts": [
+      "User-managed service account keys are long-lived credentials that can leak",
+      "Prefer workload identity or short-lived credentials, rotate or delete unused keys"
+    ],
+    "terms": [
+      "Security Command Center",
+      "service account key",
+      "key rotation"
+    ],
+    "commands": [
+      "gcloud iam service-accounts keys list --iam-account <sa-email>"
+    ],
+    "problems": [],
+    "summary": "Wrote an English recommendation for a GCP Security Command Center finding about user-managed service account keys.",
+    "url": ""
+  },
+  {
+    "id": "hunting-cryptominer-fleet-30d-20261126",
+    "date": "2026-11-26",
+    "title": "Fleet-Wide Cryptominer Hunt (30 Days, EDR + SIEM)",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "qradar",
+      "xql",
+      "aql",
+      "cryptominer",
+      "fleet-hunt"
+    ],
+    "concepts": [
+      "Pivoting a single alert into a fleet-wide hunt",
+      "Looking for miner behavior: stratum ports and pools, miner process names and command line flags, sustained CPU-heavy unsigned processes",
+      "Writing the analysis in plain language for non-technical readers"
+    ],
+    "terms": [
+      "stratum",
+      "mining pool",
+      "XMRig",
+      "--donate-level"
+    ],
+    "commands": [
+      "| filter action_process_image_command_line ~= \"(stratum\\+tcp|--donate-level|-o pool)\""
+    ],
+    "problems": [
+      "Side findings were kept out of the ticket and parked for separate hunts"
+    ],
+    "summary": "Extended a single cryptominer alert into a 30-day fleet-wide hunt across EDR and SIEM data, then wrote it up as a hunting ticket in plain language.",
+    "url": ""
+  },
+  {
+    "id": "triage-fp-office-shellcode-protection-20261126",
+    "date": "2026-11-26",
+    "title": "False Positive: Office Suite Helper Tripping In-Process Shellcode Protection",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "false-positive",
+      "wps-office",
+      "shellcode-protection"
+    ],
+    "concepts": [
+      "Office suite helpers that pin shortcuts or set default apps often touch explorer.exe in ways that look like injection",
+      "Verifying signer and parent chain before closing"
+    ],
+    "terms": [
+      "In-process shellcode Protection",
+      "pintaskbar.exe",
+      "explorer.exe"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Closed an In-process shellcode Protection alert caused by the WPS Office taskbar pinning helper as a false positive after checking the signer and process chain.",
+    "url": ""
+  },
+  {
+    "id": "triage-fp-ai-assistant-process-spoofing-20261126",
+    "date": "2026-11-26",
+    "title": "False Positive: Process Spoofing Alert from a Coding Assistant",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "false-positive",
+      "github-copilot",
+      "vscode",
+      "process-spoofing"
+    ],
+    "concepts": [
+      "IDE extensions spawn helper processes in ways that can trip parent-spoofing analytics"
+    ],
+    "terms": [
+      "Process Spoofing",
+      "GitHub Copilot",
+      "VS Code"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Closed a Process Spoofing alert triggered by GitHub Copilot inside VS Code as a false positive.",
+    "url": ""
+  },
+  {
+    "id": "triage-fp-ai-agent-compiled-exe-20261126",
+    "date": "2026-11-26",
+    "title": "False Positive: Executable Compiled Locally by an AI Coding Agent",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "false-positive",
+      "ai-coding-agent",
+      "openai-codex",
+      "csc"
+    ],
+    "concepts": [
+      "An AI coding agent can compile a small exe with csc.exe, which local analysis flags because it is new, unsigned and rare",
+      "Reading the agent's own command history to see what it was asked to build"
+    ],
+    "terms": [
+      "Local Analysis Malware",
+      "csc.exe",
+      "OpenAI Codex"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Closed a Local Analysis Malware alert on a tracing tool that OpenAI Codex compiled with csc.exe on a user laptop as a false positive.",
+    "url": ""
+  },
+  {
+    "id": "hunting-game-traffic-firewall-trace-20261126",
+    "date": "2026-11-26",
+    "title": "Tracing Mobile Game Traffic Seen in the SIEM",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "qradar",
+      "aql",
+      "firewall-logs",
+      "application-traffic"
+    ],
+    "concepts": [
+      "Following app traffic from the firewall application field back to the source device",
+      "In firewall logs the Hostname field can be the destination domain, not the device"
+    ],
+    "terms": [
+      "Clash of Clans",
+      "application control",
+      "source attribution"
+    ],
+    "commands": [],
+    "problems": [
+      "The firewall Hostname field was the destination domain, which is easy to misread as the device"
+    ],
+    "summary": "Traced Clash of Clans traffic spotted in the SIEM back to its source and identified it as a personal mobile device.",
+    "url": ""
+  },
+  {
+    "id": "research-artex-ai-pentest-framework-20261126",
+    "date": "2026-11-26",
+    "title": "Research: ARTEX Multi-Agent AI Pentest Framework",
+    "platform": "Self-study",
+    "category": "Learning / Research",
+    "tags": [
+      "ai-security",
+      "offensive-ai",
+      "detection-engineering",
+      "purple-team",
+      "threat-intel"
+    ],
+    "concepts": [
+      "How a multi-agent AI pentest framework chains recon, exploitation and reporting",
+      "Detection ideas: default User-Agents, request rate thresholds, web server processes spawning shells",
+      "Risks of running it internally: unverified forks, data going to LLM providers, aggressive autonomous behavior",
+      "Framing an internal run as a purple team exercise that also measures detection gaps"
+    ],
+    "terms": [
+      "ARTEX",
+      "multi-agent",
+      "User-Agent",
+      "Rules of Engagement",
+      "purple team"
+    ],
+    "commands": [],
+    "problems": [
+      "The original repo was deleted, so only forks remain, which is a supply chain risk"
+    ],
+    "summary": "Researched ARTEX, an AI pentest framework now abused by threat actors: architecture, attack chain and detection guidance, plus the safeguards needed to run it internally as a purple team exercise.",
+    "url": ""
+  },
+  {
+    "id": "coursework-intro-is-final-exam-prep-20261127",
+    "date": "2026-11-27",
+    "title": "Final Exam Prep: Introduction to Information Systems",
+    "platform": "Universitas Terbuka",
+    "category": "Learning / Research",
+    "tags": [
+      "coursework",
+      "information-systems",
+      "exam-prep"
+    ],
+    "concepts": [
+      "Studying from the course textbook modules",
+      "Field knowledge can mislead when the exam follows textbook definitions"
+    ],
+    "terms": [
+      "information system",
+      "network and data communication"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Studied the Introduction to Information Systems modules for the final exam, including the networking and data communication module.",
+    "url": ""
+  },
+  {
+    "id": "triage-whatsapp-invoice-lure-dll-sideload-20261128",
+    "date": "2026-11-28",
+    "title": "WhatsApp-Delivered Invoice Lure with DLL Sideloading",
+    "platform": "Work",
+    "category": "Malware Analysis",
+    "tags": [
+      "cortex-xdr",
+      "dll-sideloading",
+      "whatsapp",
+      "phishing-lure",
+      "signed-binary-abuse"
+    ],
+    "concepts": [
+      "A signed exe (NetEase) shipped next to a malicious webview_support.dll is a classic sideload pair",
+      "The lure arrived as a WhatsApp Desktop file transfer named like a supplier invoice summary",
+      "Same lure hit more than one user, so it is a campaign, not a one-off",
+      "Prevented on one host but only detected on write on another, so each host needs its own check"
+    ],
+    "terms": [
+      "DLL sideloading",
+      "Local Analysis Malware",
+      "WhatsApp Desktop",
+      "Detected (On Write)",
+      "Prevented (Blocked)"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Investigated a Local Analysis Malware alert on webview_support.dll: an invoice-themed lure delivered through WhatsApp Desktop that sideloads the DLL through a signed NetEase executable, seen on two users.",
+    "url": ""
+  },
+  {
+    "id": "triage-fp-user-built-app-launcher-20261128",
+    "date": "2026-11-28",
+    "title": "False Positive: User-Built OCR App Compiling Its Own Launcher",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "false-positive",
+      "csc",
+      "shadow-it",
+      "python"
+    ],
+    "concepts": [
+      "Rebuilding the whole chain from the zip package to the batch files the user double-clicked",
+      "The flagged exe was a GUI launcher compiled with csc.exe and blocked on write, never run",
+      "Not malware, but worth flagging as shadow IT: unsigned self-made app, outside package source, fast self-updates"
+    ],
+    "terms": [
+      "csc.exe",
+      "/target:winexe",
+      "venv",
+      "Tesseract",
+      "PaddleOCR",
+      "shadow IT"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Closed a block on an exe launcher that a user-built OCR app compiled with csc.exe during its update as a false positive, with governance notes on the unmanaged app.",
+    "url": ""
+  },
+  {
+    "id": "vuln-linux-kernel-ksmbd-uaf-20261128",
+    "date": "2026-11-28",
+    "title": "Linux Kernel CVE Recommendation (ksmbd Use-After-Free)",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "vulnerability-management",
+      "linux-kernel",
+      "ksmbd",
+      "smb",
+      "patching"
+    ],
+    "concepts": [
+      "Exposure only exists if the in-kernel SMB server module is loaded",
+      "If ksmbd is not needed, unload and blacklist it; if needed, limit port 445 to trusted hosts until patched",
+      "CVSS AV:L means the attacker already needs local access"
+    ],
+    "terms": [
+      "CVE-2024-50283",
+      "ksmbd",
+      "use-after-free",
+      "CVSS 7.8"
+    ],
+    "commands": [
+      "sudo pro fix CVE-2024-50283",
+      "lsmod | grep ksmbd"
+    ],
+    "problems": [],
+    "summary": "Wrote an English recommendation for a ksmbd use-after-free (CVE-2024-50283) with module checks, mitigation and references.",
+    "url": ""
+  },
+  {
+    "id": "coursework-intro-is-final-exam-20261128",
+    "date": "2026-11-28",
+    "title": "Final Exam: Introduction to Information Systems",
+    "platform": "Universitas Terbuka",
+    "category": "Learning / Research",
+    "tags": [
+      "coursework",
+      "information-systems",
+      "final-exam"
+    ],
+    "concepts": [
+      "First online proctored final exam"
+    ],
+    "terms": [
+      "UAS",
+      "online proctoring"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Sat the Introduction to Information Systems final exam: 32 of 45 correct.",
+    "url": ""
+  },
+  {
+    "id": "coursework-operating-systems-final-exam-20261129",
+    "date": "2026-11-29",
+    "title": "Final Exam: Operating Systems",
+    "platform": "Universitas Terbuka",
+    "category": "Learning / Research",
+    "tags": [
+      "coursework",
+      "operating-systems",
+      "final-exam"
+    ],
+    "concepts": [
+      "Relied on hands-on experience with processes and memory from daily work"
+    ],
+    "terms": [
+      "process scheduling",
+      "memory management",
+      "deadlock",
+      "paging"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Sat the Operating Systems final exam without dedicated study: 36 of 45 correct.",
+    "url": ""
+  },
+  {
+    "id": "research-capstone-iot-car-hacking-roadmap-20261129",
+    "date": "2026-11-29",
+    "title": "Capstone Planning: IoT Hacking and a Car Hacking Roadmap",
+    "platform": "Self-study",
+    "category": "Learning / Research",
+    "tags": [
+      "iot",
+      "wifi",
+      "cctv",
+      "car-hacking",
+      "can-bus",
+      "capstone"
+    ],
+    "concepts": [
+      "Capstone idea: test my own WiFi and CCTV, network first, then firmware, then hardware",
+      "Car hacking without a car: ICSim simulator, can-utils, used instrument clusters on a bench",
+      "Rolling code versus replayable key fobs"
+    ],
+    "terms": [
+      "CAN bus",
+      "ICSim",
+      "can-utils",
+      "UART",
+      "SOIC8",
+      "binwalk",
+      "RTSP",
+      "monitor mode"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Planned a cybersecurity capstone around testing my own WiFi and CCTV, and mapped a car hacking learning path using ICSim and CAN bus tools.",
+    "url": ""
+  },
+  {
+    "id": "hunting-whatsapp-lure-fleet-pivot-20261130",
+    "date": "2026-11-30",
+    "title": "Fleet Pivot from a WhatsApp Lure: Drop-then-Execute and Sideload Patterns",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "dll-sideloading",
+      "whatsapp",
+      "fleet-hunt"
+    ],
+    "concepts": [
+      "From one confirmed lure, look for other endpoints hit by the same delivery",
+      "Files dropped by WhatsApp or its webview process into Downloads and executed shortly after",
+      "Signed exe plus unsigned DLL in the same user-writable folder",
+      "Invoice, tax and supplier themed file names"
+    ],
+    "terms": [
+      "drop-then-execute",
+      "DLL sideloading",
+      "msedgewebview2.exe"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Started a fleet-wide hunt pivoting from the WhatsApp invoice lure, looking for drop-then-execute and DLL sideload patterns on other endpoints.",
+    "url": ""
+  },
+  {
+    "id": "triage-known-issue-user-app-python-bootstrap-20261130",
+    "date": "2026-11-30",
+    "title": "Known Issue: User App Bootstrapping Python Through PowerShell",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "powershell",
+      "python",
+      "staged-malware-activity",
+      "known-issue"
+    ],
+    "concepts": [
+      "Reviewing the setup script itself and every URL it downloads from",
+      "Downloads only from python.org, bootstrap.pypa.io and PyPI, nothing executed from unknown hosts",
+      "Asking the decision-makers whether the app is allowed before closing"
+    ],
+    "terms": [
+      "Staged Malware Activity",
+      "embeddable Python",
+      "get-pip",
+      "PyPI"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Investigated a Staged Malware Activity alert on a setup script that downloads embeddable Python and pip packages for a user-built OCR app; closed as Known Issue after the app was approved.",
+    "url": ""
+  },
+  {
+    "id": "triage-fp-ai-agent-parallel-download-20261130",
+    "date": "2026-11-30",
+    "title": "False Positive: AI Coding Agent Parallel Downloads Blocked as Drop and Execute",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "powershell",
+      "ai-coding-agent",
+      "openai-codex",
+      "btp",
+      "false-positive"
+    ],
+    "concepts": [
+      "ForEach-Object -Parallel with Invoke-WebRequest matches the Drop and Execute behavior pattern",
+      "The agent only downloaded text and source files, verified their hashes, and scanned them for risky patterns before use",
+      "Third AI-agent-triggered alert in a week, worth raising as a policy question"
+    ],
+    "terms": [
+      "Behavioral Threat Protection",
+      "Drop and Execute",
+      "ForEach-Object -Parallel",
+      "Invoke-WebRequest",
+      "git blob SHA1"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Closed a Behavioral Threat Protection block on OpenAI Codex downloading files from a public GitHub repo in parallel as a false positive, and suggested a policy decision on AI coding agents on work laptops.",
+    "url": ""
   }
 ]
