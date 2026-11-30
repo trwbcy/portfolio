@@ -212,7 +212,11 @@
     var now = new Date(Date.now() + 7 * 3600 * 1000);
     var todayKey = pad(now.getUTCMonth() + 1) + pad(now.getUTCDate());
     var nowYear = now.getUTCFullYear();
-    var cell = S.mobile ? 12 : Math.max(12, Math.min(18, Math.floor(((S.W - 56 - 400 - 56) - 52 * 3) / 53)));
+    // Desktop: 53 week columns fill the full width of the right column. Cells stay square and
+    // grow with the stage, capped so the page keeps its height; past the cap, the column gap widens.
+    var heatW = S.W - 56 - 400 - 56;
+    var cell = S.mobile ? 12 : Math.round(Math.max(12, Math.min(26, (heatW - 52 * 3) / 53)) * 100) / 100;
+    var colGap = S.mobile ? 3 : Math.round(Math.max(3, (heatW - 53 * cell) / 52) * 100) / 100;
     var jan1 = Date.UTC(Y, 0, 1), off0 = new Date(jan1).getUTCDay();
     var weeks = '';
     for (var w = 0; w < 53; w++) {
@@ -231,7 +235,7 @@
     }
     var months = MN.map(function (t, mi) {
       var di = Math.round((Date.UTC(Y, mi, 1) - jan1) / 86400000);
-      return '<span style="left:' + (Math.floor((di + off0) / 7) * (cell + 3)) + 'px">' + t + '</span>';
+      return '<span style="left:' + (Math.floor((di + off0) / 7) * (cell + colGap)) + 'px">' + t + '</span>';
     }).join('');
     var hs = heatStats();
     var tot = P.split.reduce(function (x, y) { return x + y[1]; }, 0);
@@ -262,7 +266,7 @@
           '<div class="stat"><span class="stat-n">' + hs.best + '</span><span class="cap">Day best streak</span></div>' +
         '</div></div>' +
         '<div class="heat-wrap"><div class="months">' + months + '</div>' +
-          '<div class="heat" role="img" aria-label="' + Y + ' learning heatmap, ' + hs.total + ' sessions across ' + hs.days + ' active days">' + weeks + '</div>' +
+          '<div class="heat" style="column-gap:' + colGap + 'px" role="img" aria-label="' + Y + ' learning heatmap, ' + hs.total + ' sessions across ' + hs.days + ' active days">' + weeks + '</div>' +
           '<div class="heat-legend cap"><span>Every entry is a logged session: CTF, lab, course or real case</span><span class="lg">Less' + legend + 'More</span></div></div>' +
         '<div style="display:flex;flex-direction:column;gap:8px"><div class="split-bar">' + bar + '</div><div class="split-keys">' + keys + '</div></div>' +
         '<div style="display:flex;flex-direction:column;gap:10px"><span class="cap">Most studied topics</span><div class="topics">' + topics + '</div></div>' +
