@@ -92,6 +92,8 @@
     else m.innerHTML = labHTML();
     if (S.page === 'work') updateCards();
     if (S.page === 'about') { prevP = {}; updateCols(); }
+    // Phones show only part of the year: start the heatmap scrolled to the latest weeks.
+    if (S.page === 'lab' && S.mobile) { var hsc = $('heatScroll'); if (hsc) hsc.scrollLeft = hsc.scrollWidth; }
   }
 
   /* ---------------- WORK ---------------- */
@@ -265,13 +267,13 @@
           '<div class="stat"><span class="stat-n">' + hs.days + '</span><span class="cap">Active days</span></div>' +
           '<div class="stat"><span class="stat-n">' + hs.best + '</span><span class="cap">Day best streak</span></div>' +
         '</div></div>' +
-        '<div class="heat-wrap"><div class="months">' + months + '</div>' +
-          '<div class="heat" style="column-gap:' + colGap + 'px" role="img" aria-label="' + Y + ' learning heatmap, ' + hs.total + ' sessions across ' + hs.days + ' active days">' + weeks + '</div>' +
+        '<div class="heat-wrap"><div class="heat-scroll" id="heatScroll"><div class="months">' + months + '</div>' +
+          '<div class="heat" style="column-gap:' + colGap + 'px" role="img" aria-label="' + Y + ' learning heatmap, ' + hs.total + ' sessions across ' + hs.days + ' active days">' + weeks + '</div></div>' +
           '<div class="heat-legend cap"><span>Every entry is a logged session: CTF, lab, course or real case</span><span class="lg">Less' + legend + 'More</span></div></div>' +
         '<div style="display:flex;flex-direction:column;gap:8px"><div class="split-bar">' + bar + '</div><div class="split-keys">' + keys + '</div></div>' +
         '<div style="display:flex;flex-direction:column;gap:10px"><span class="cap">Most studied topics</span><div class="topics">' + topics + '</div></div>' +
       '</div></div>' +
-      '<div class="feed-wrap"><span class="cap">Latest sessions · hover to pause</span><div class="feed-mask"><div class="marq">' + feedOnce + feedOnce + '</div></div></div>' +
+      '<div class="feed-wrap"><span class="cap">Latest sessions' + (S.mobile ? '' : ' · hover to pause') + '</span><div class="feed-mask"><div class="marq">' + feedOnce + feedOnce + '</div></div></div>' +
       '</section>';
   }
 
