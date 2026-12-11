@@ -17728,5 +17728,982 @@
     "problems": [],
     "summary": "Closed a Behavioral Threat Protection block on OpenAI Codex downloading files from a public GitHub repo in parallel as a false positive, and suggested a policy decision on AI coding agents on work laptops.",
     "url": ""
+  },
+  {
+    "id": "triage-fp-portable-legacy-app-20261201",
+    "date": "2026-12-01",
+    "title": "False Positive: Local Analysis Verdict on an Old Portable Presentation App",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "local-analysis",
+      "false-positive",
+      "hash-reputation"
+    ],
+    "concepts": [
+      "Scoping 30 days of process and file activity before judging a single detection",
+      "Old portable software in a user data folder is a common Local Analysis trigger",
+      "Checking hash reputation by search only, never uploading internal files"
+    ],
+    "terms": [
+      "Local Analysis",
+      "Detected (Scanned)",
+      "portable app"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Triaged an EDR Local Analysis detection on an old portable presentation app with 30-day XQL scoping, file activity and hash checks; closed as false positive.",
+    "url": ""
+  },
+  {
+    "id": "analysis-web-recon-env-git-probes-20261201",
+    "date": "2026-12-01",
+    "title": "Web Recon Probes: .env.local and /.git/config",
+    "platform": "Work",
+    "category": "Reconnaissance",
+    "tags": [
+      "web-recon",
+      "waf",
+      "ip-blocking",
+      "closure-writing"
+    ],
+    "concepts": [
+      "Reading probe paths to tell what the scanner is hunting for (secrets, source code)",
+      "A blocked or 403 response does not prove the file is absent",
+      "Turning a probe into a short closure with impact and action"
+    ],
+    "terms": [
+      "T1595.003",
+      "exposed .env",
+      "exposed .git"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Analyzed external probes for .env.local and /.git/config, blocked the sources and wrote the closures.",
+    "url": ""
+  },
+  {
+    "id": "research-va-vs-pentest-20261201",
+    "date": "2026-12-01",
+    "title": "Vulnerability Assessment vs Penetration Testing",
+    "platform": "Self-study",
+    "category": "Learning / Research",
+    "tags": [
+      "vulnerability-assessment",
+      "pentest",
+      "openvas"
+    ],
+    "concepts": [
+      "A scanner run lists possible issues, a pentest proves impact by exploiting them",
+      "Why calling an OpenVAS run a pentest is misleading in reports"
+    ],
+    "terms": [
+      "OpenVAS",
+      "vulnerability assessment",
+      "penetration testing"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Clarified the difference between a vulnerability assessment with OpenVAS and an actual penetration test.",
+    "url": ""
+  },
+  {
+    "id": "writing-cve-rec-ubuntu-ip6-tunnel-20261201",
+    "date": "2026-12-01",
+    "title": "CVE Recommendation: Ubuntu Kernel ip6_tunnel",
+    "platform": "Work",
+    "category": "Documentation",
+    "tags": [
+      "cve",
+      "linux-kernel",
+      "remediation",
+      "ubuntu"
+    ],
+    "concepts": [
+      "Writing a short English remediation note: applicability, fixed kernel, reboot need"
+    ],
+    "terms": [
+      "ip6_tunnel",
+      "kernel livepatch"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Wrote a concise English remediation recommendation for an Ubuntu kernel ip6_tunnel CVE.",
+    "url": ""
+  },
+  {
+    "id": "hunting-browser-debug-port-load-extension-20261202",
+    "date": "2026-12-02",
+    "title": "MTH: Browsers Launched with --remote-debugging-port or --load-extension",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "cookie-theft",
+      "chromeloader",
+      "browser-abuse",
+      "fleet-hunt"
+    ],
+    "concepts": [
+      "Remote debugging lets local code pull cookies from a live browser session",
+      "--load-extension is a classic adware and ChromeLoader persistence trick",
+      "The first query was huge; excluding --type= child processes cut it down to real launches",
+      "Most hits were developer tooling, test automation and AI agents, triaged per parent process"
+    ],
+    "terms": [
+      "--remote-debugging-port",
+      "--remote-debugging-pipe",
+      "--load-extension",
+      "Playwright",
+      "ChromeLoader"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Ran a fleet-wide hunt for Chromium browsers started with debug-port or load-extension flags, tuned the query and triaged the developer and automation noise.",
+    "url": ""
+  },
+  {
+    "id": "research-siem-blind-spot-hunt-ideas-20261202",
+    "date": "2026-12-02",
+    "title": "MTH Ideas from SIEM System Notifications: Logging Blind Spots",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "qradar",
+      "siem",
+      "visibility",
+      "defense-evasion"
+    ],
+    "concepts": [
+      "System notifications reveal silent or unknown log sources",
+      "A log source going quiet can be an outage or an attacker disabling logging"
+    ],
+    "terms": [
+      "T1562",
+      "log source health"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Turned SIEM internal system notifications into hunt ideas around silent log sources and impaired defenses.",
+    "url": ""
+  },
+  {
+    "id": "triage-container-escape-admin-activity-20261202",
+    "date": "2026-12-02",
+    "title": "Container-escaping Protection Alert Traced to Admin Activity",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "container",
+      "linux",
+      "false-positive"
+    ],
+    "concepts": [
+      "Reading the exported causality data before assuming an escape",
+      "Activity came from an admin working through a remote control tool"
+    ],
+    "terms": [
+      "Container-escaping Protection",
+      "causality chain"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Triaged a Container-escaping Protection alert on a Linux server and traced it to legitimate admin activity.",
+    "url": ""
+  },
+  {
+    "id": "analysis-globalprotect-php-cgi-probes-20261202",
+    "date": "2026-12-02",
+    "title": "Web Probes: GlobalProtect and PHP-CGI CVE-2024-4577",
+    "platform": "Work",
+    "category": "Reconnaissance",
+    "tags": [
+      "web-recon",
+      "cve",
+      "php",
+      "vpn",
+      "ip-blocking"
+    ],
+    "concepts": [
+      "Matching probe URLs to the CVE they target",
+      "Mass scanning for edge VPN and PHP-CGI bugs is opportunistic, not targeted"
+    ],
+    "terms": [
+      "CVE-2024-4577",
+      "GlobalProtect",
+      "argument injection"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Analyzed internet probes for GlobalProtect and PHP-CGI CVE-2024-4577, blocked the sources and documented them.",
+    "url": ""
+  },
+  {
+    "id": "lesson-iis-source-field-misparse-20261202",
+    "date": "2026-12-02",
+    "title": "Lesson: SIEM Parsed the Wrong IIS Field as Source",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "qradar",
+      "iis",
+      "log-parsing",
+      "x-forwarded-for"
+    ],
+    "concepts": [
+      "An internal IP probing .git/config looked alarming until the raw payload was read",
+      "The parser mapped the server-side IP as the source, the real client sat behind a proxy",
+      "Always read the raw IIS fields: s-ip, c-ip and X-Forwarded-For"
+    ],
+    "terms": [
+      "s-ip",
+      "c-ip",
+      "X-Forwarded-For",
+      "DSM"
+    ],
+    "commands": [],
+    "problems": [
+      "Apparent internal source turned out to be the web server itself"
+    ],
+    "summary": "Found that an 'internal attacker' was a parsing artifact: the SIEM used the IIS server IP as source, and the real external actor was in X-Forwarded-For.",
+    "url": ""
+  },
+  {
+    "id": "research-rsa-post-quantum-20261203",
+    "date": "2026-12-03",
+    "title": "RSA Basics and the Post-Quantum Picture",
+    "platform": "Self-study",
+    "category": "Learning / Research",
+    "tags": [
+      "cryptography",
+      "rsa",
+      "post-quantum",
+      "ssh"
+    ],
+    "concepts": [
+      "RSA security rests on how hard it is to factor a large product of two primes",
+      "No public evidence that RSA-2048 is broken; progress so far is on much smaller keys",
+      "Post-quantum standards and backups: ML-KEM, ML-DSA, HQC, SLH-DSA",
+      "id_rsa in CTFs is an SSH private key, the same key pair concept"
+    ],
+    "terms": [
+      "RSA",
+      "ML-KEM",
+      "ML-DSA",
+      "SLH-DSA",
+      "HQC",
+      "One-Time Pad",
+      "id_rsa"
+    ],
+    "commands": [
+      "openssl rsa -in id_rsa -text -noout",
+      "chmod 600 id_rsa",
+      "ssh -i id_rsa user@host"
+    ],
+    "problems": [],
+    "summary": "Studied how RSA works, checked rumors about AI breaking it, and mapped the post-quantum standards plus how RSA keys show up in SSH and CTFs.",
+    "url": ""
+  },
+  {
+    "id": "analysis-web-recon-env-save-20261203",
+    "date": "2026-12-03",
+    "title": "Web Recon Probe: /env.save Backup File",
+    "platform": "Work",
+    "category": "Reconnaissance",
+    "tags": [
+      "web-recon",
+      "backup-files",
+      "closure-writing"
+    ],
+    "concepts": [
+      "Scanners try backup names of secret files, not just .env",
+      "Mapping to CWE-538 for exposed sensitive files"
+    ],
+    "terms": [
+      "T1595.003",
+      "CWE-538"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Analyzed a probe for an /env.save backup file, blocked the source and wrote the closure with MITRE and CWE mapping.",
+    "url": ""
+  },
+  {
+    "id": "research-cloud-drive-lab-storage-20261203",
+    "date": "2026-12-03",
+    "title": "Cloud Drive as Home Lab Storage",
+    "platform": "Self-study",
+    "category": "Learning / Research",
+    "tags": [
+      "home-lab",
+      "google-drive",
+      "storage"
+    ],
+    "concepts": [
+      "Store ISOs, OVAs, VM templates and PCAPs there, but run VMs from local disk",
+      "Stream vs Mirror sync modes",
+      "An education account is owned by the institution: admins can reset, suspend or export it",
+      "Never keep raw malware samples on a campus account"
+    ],
+    "terms": [
+      "Stream mode",
+      "Mirror mode",
+      "Google Workspace for Education",
+      "Google Vault"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Worked out how to use a 400GB education cloud drive for lab storage, and what the institution's admins can still do with that account.",
+    "url": ""
+  },
+  {
+    "id": "coursework-pai-final-exam-20261205",
+    "date": "2026-12-05",
+    "title": "Final Exam: Islamic Religious Education",
+    "platform": "Universitas Terbuka",
+    "category": "Learning / Research",
+    "tags": [
+      "coursework",
+      "final-exam"
+    ],
+    "concepts": [
+      "Online proctored exam taken while traveling"
+    ],
+    "terms": [
+      "UAS",
+      "online proctoring"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Sat the Islamic Religious Education final exam: about 40 of 50 correct.",
+    "url": ""
+  },
+  {
+    "id": "coursework-algorithms-exam-prep-20261205",
+    "date": "2026-12-05",
+    "title": "Final Exam Prep: Algorithms and Programming",
+    "platform": "Universitas Terbuka",
+    "category": "Learning / Research",
+    "tags": [
+      "coursework",
+      "algorithms",
+      "exam-prep"
+    ],
+    "concepts": [
+      "Module-specific pseudocode notation and flowchart symbols",
+      "Tracing nested loops and recursion",
+      "Sorting and searching: bubble, selection, insertion, binary search",
+      "Set theory for the math part: union, intersection, complement, power set, inclusion-exclusion"
+    ],
+    "terms": [
+      "pseudocode",
+      "flowchart",
+      "binary search",
+      "power set",
+      "De Morgan's laws"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Reviewed pseudocode, flowcharts, sorting and searching, and set theory for the Algorithms and Programming final exam.",
+    "url": ""
+  },
+  {
+    "id": "research-futures-vs-spot-20261205",
+    "date": "2026-12-05",
+    "title": "Finance Literacy: Futures vs Spot Trading",
+    "platform": "Self-study",
+    "category": "Learning / Research",
+    "tags": [
+      "finance",
+      "trading",
+      "risk-management"
+    ],
+    "concepts": [
+      "Long and short positions, leverage and liquidation",
+      "Cross vs isolated margin",
+      "Why futures is a poor main income source for retail traders",
+      "Behavioral traps: loss aversion, sunk cost, present bias"
+    ],
+    "terms": [
+      "futures",
+      "spot",
+      "leverage",
+      "liquidation",
+      "isolated margin",
+      "DCA"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Learned how futures differs from spot trading, why leverage gets retail traders liquidated, and the psychology that keeps people trading at a loss.",
+    "url": ""
+  },
+  {
+    "id": "coursework-algorithms-final-exam-20261206",
+    "date": "2026-12-06",
+    "title": "Final Exam: Algorithms and Programming",
+    "platform": "Universitas Terbuka",
+    "category": "Learning / Research",
+    "tags": [
+      "coursework",
+      "algorithms",
+      "final-exam"
+    ],
+    "concepts": [
+      "Refreshed flowchart symbols and loop tracing right before the exam"
+    ],
+    "terms": [
+      "flowchart",
+      "loop tracing"
+    ],
+    "commands": [],
+    "problems": [
+      "Score lower than expected; the math and tracing questions need more practice"
+    ],
+    "summary": "Sat the Algorithms and Programming final exam: 17 of 35 correct, below what I wanted.",
+    "url": ""
+  },
+  {
+    "id": "hunting-portable-http-file-server-20261206",
+    "date": "2026-12-06",
+    "title": "MTH: Portable HTTP File Server on Endpoints",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "rejetto-hfs",
+      "cve",
+      "no-impact"
+    ],
+    "concepts": [
+      "Hunting for a portable tool by process name and path, not by install records",
+      "Ruling out a look-alike binary that matched the name pattern"
+    ],
+    "terms": [
+      "Rejetto HFS",
+      "CVE-2026-61500",
+      "CVE-2024-23692"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Hunted for Rejetto HTTP File Server across endpoints after a new CVE; none found, closed as no impact.",
+    "url": ""
+  },
+  {
+    "id": "hunting-linux-kernel-inventory-netfilter-20261206",
+    "date": "2026-12-06",
+    "title": "Awareness MTH: Linux Kernel Inventory for a Netfilter CVE",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "linux",
+      "kernel",
+      "netfilter",
+      "asset-inventory"
+    ],
+    "concepts": [
+      "Using the EDR endpoint dataset as a kernel version inventory",
+      "Flagging end-of-life distributions that will not get a fix",
+      "Severity follows real exposure, not just the CVE score"
+    ],
+    "terms": [
+      "Netfilter",
+      "CVE-2026-139281",
+      "kernel_version",
+      "EOL"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Built a Linux kernel inventory from EDR data to scope a Netfilter CVE and flagged end-of-life hosts.",
+    "url": ""
+  },
+  {
+    "id": "hunting-remote-tunnel-cloudflared-ssh-20261206",
+    "date": "2026-12-06",
+    "title": "MTH: Remote Tunnels from Endpoints",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "firewall",
+      "tunneling",
+      "cloudflared",
+      "ssh"
+    ],
+    "concepts": [
+      "cloudflared and ssh -R to public tunnel services expose an internal machine to the internet",
+      "Confirming the session and its duration from firewall logs"
+    ],
+    "terms": [
+      "cloudflared",
+      "localhost.run",
+      "SSH reverse tunnel",
+      "T1572"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Hunted for tunneling tools on endpoints, found a cloudflared and SSH reverse tunnel session, and confirmed it with firewall logs.",
+    "url": ""
+  },
+  {
+    "id": "writing-cve-rec-linux-nvmet-libceph-20261206",
+    "date": "2026-12-06",
+    "title": "CVE Recommendations: nvmet Double-Free and libceph",
+    "platform": "Work",
+    "category": "Documentation",
+    "tags": [
+      "cve",
+      "linux-kernel",
+      "remediation"
+    ],
+    "concepts": [
+      "Checking whether the vulnerable module is even loaded before rating urgency"
+    ],
+    "terms": [
+      "nvmet",
+      "libceph",
+      "double-free"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Wrote short English remediation recommendations for Linux kernel nvmet and libceph CVEs with references.",
+    "url": ""
+  },
+  {
+    "id": "triage-webshell-alert-web-server-20261207",
+    "date": "2026-12-07",
+    "title": "Webshell Activity Alert: Crawler Hits and a Timezone Trap",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "webshell",
+      "linux",
+      "timezone"
+    ],
+    "concepts": [
+      "Alerts showed local time while exported events were UTC, so the first query window missed by 7 hours",
+      "The trigger was an SEO crawler reading config paths, no webshell indicators",
+      "Separating what the logs prove from what I inferred"
+    ],
+    "terms": [
+      "Webshell Activity",
+      "UTC vs WIB",
+      "Laravel",
+      ".htaccess",
+      ".env"
+    ],
+    "commands": [],
+    "problems": [
+      "First query window was off by 7 hours because of UTC vs local time"
+    ],
+    "summary": "Investigated a Webshell Activity alert on a web server, fixed a UTC vs local time window mistake, and traced it to crawler traffic with no webshell present.",
+    "url": ""
+  },
+  {
+    "id": "hunting-linux-webshell-fleet-20261208",
+    "date": "2026-12-08",
+    "title": "MTH: Webshell Behavior Across Linux Servers",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "webshell",
+      "linux",
+      "fleet-hunt"
+    ],
+    "concepts": [
+      "Web server processes (httpd, nginx, php-fpm, node) spawning shells or recon commands",
+      "Grouping command combos per host to find the odd ones out",
+      "Next step: new .php or .jsp files in webroots"
+    ],
+    "terms": [
+      "T1505.003",
+      "php-fpm",
+      "sh -c"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Hunted 30 days of web server processes spawning shells or recon tools across Linux servers; no webshell pattern found.",
+    "url": ""
+  },
+  {
+    "id": "writing-cloud-os-vulnerability-rec-20261208",
+    "date": "2026-12-08",
+    "title": "Cloud OS Vulnerability Finding: Remediation Recommendation",
+    "platform": "Work",
+    "category": "Documentation",
+    "tags": [
+      "gcp",
+      "security-command-center",
+      "vm-manager",
+      "patching"
+    ],
+    "concepts": [
+      "Pull the CVE and package list from the OS Config vulnerability report",
+      "Snapshot before patching, patch through VM Manager or the distro package manager",
+      "VMs without a public IP need a route to OS repos, such as Cloud NAT"
+    ],
+    "terms": [
+      "OS_VULNERABILITY",
+      "VM Manager",
+      "OS Config",
+      "Cloud NAT"
+    ],
+    "commands": [
+      "gcloud compute os-config vulnerability-reports describe <instance> --location=<zone>"
+    ],
+    "problems": [],
+    "summary": "Wrote a sourced remediation recommendation for a cloud OS vulnerability finding using VM Manager and OS Config.",
+    "url": ""
+  },
+  {
+    "id": "hunting-iis-aspnet-rce-exposure-20261208",
+    "date": "2026-12-08",
+    "title": "MTH: IIS/ASP.NET Pre-auth RCE Exposure (NemesIIS)",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "iis",
+      "asp-net",
+      "cve",
+      "asset-inventory",
+      "exposure"
+    ],
+    "concepts": [
+      "Inventory first: which servers run the affected IIS and .NET Framework stack",
+      "Internet-facing servers get priority",
+      "Hunt for exploitation separately from listing vulnerable assets"
+    ],
+    "terms": [
+      "NemesIIS",
+      "CVE-2026-142748",
+      "pre-auth RCE"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Ran a first-round hunt for the NemesIIS IIS/ASP.NET RCE: inventoried the affected stack, prioritized exposed servers and checked for exploitation.",
+    "url": ""
+  },
+  {
+    "id": "hunting-teamviewer-inventory-20261209",
+    "date": "2026-12-09",
+    "title": "MTH: TeamViewer CVSS 10 Inventory",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "teamviewer",
+      "remote-access",
+      "cve"
+    ],
+    "concepts": [
+      "Installed vs portable copies need different handling",
+      "Port 5938 and TeamViewer domains as a network-side check",
+      "Writing a ticket that informs without over-exposing details"
+    ],
+    "terms": [
+      "TeamViewer",
+      "CVE-2026-125690",
+      "port 5938"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Inventoried TeamViewer installs (installed vs portable) for a CVSS 10 vulnerability and planned network-side checks.",
+    "url": ""
+  },
+  {
+    "id": "hunting-exchange-owa-zero-day-scope-20261209",
+    "date": "2026-12-09",
+    "title": "MTH Scoping: Exchange OWA Zero-Day",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "exchange",
+      "owa",
+      "zero-day",
+      "scoping"
+    ],
+    "concepts": [
+      "The first step of a CVE hunt is confirming the product is actually in scope"
+    ],
+    "terms": [
+      "CVE-2026-145693",
+      "OWA",
+      "on-prem Exchange"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Started a hunt for the Exchange OWA zero-day by confirming whether an on-prem Exchange footprint exists.",
+    "url": ""
+  },
+  {
+    "id": "hunting-pirated-game-crack-20261209",
+    "date": "2026-12-09",
+    "title": "MTH: Pirated Game Crack on an Endpoint",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "pua",
+      "piracy",
+      "regex"
+    ],
+    "concepts": [
+      "Regex over image path and command line to catch crack and repack folders",
+      "Cracks replace DRM DLLs, which is a malware delivery risk"
+    ],
+    "terms": [
+      "steam_api.dll",
+      "repack",
+      "PUA"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Hunted a pirated game crack on an endpoint with regex over paths and command lines, then raised the ticket and removal request.",
+    "url": ""
+  },
+  {
+    "id": "investigation-ai-ide-ssh-reverse-tunnel-20261210",
+    "date": "2026-12-10",
+    "title": "AI IDE Spawning an SSH Reverse Tunnel",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "ai-coding-agent",
+      "ssh",
+      "tunneling",
+      "t1572"
+    ],
+    "concepts": [
+      "An AI coding IDE launched ssh.exe with a reverse tunnel to a public tunnel service",
+      "Parent process tells you whether a person or an agent opened the tunnel",
+      "AI agents are a new source of exposure on work laptops"
+    ],
+    "terms": [
+      "Antigravity",
+      "localhost.run",
+      "ssh -R",
+      "T1572"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Investigated an EDR alert where an AI coding IDE spawned an SSH reverse tunnel to a public tunnel service.",
+    "url": ""
+  },
+  {
+    "id": "hunting-blocked-torrent-client-download-20261210",
+    "date": "2026-12-10",
+    "title": "MTH: Torrent Client Download Blocked On Write",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "pua",
+      "torrent",
+      "firewall"
+    ],
+    "concepts": [
+      "Prevented On Write means the file never ran, but the intent still matters",
+      "EDR showed only a private home or NAT IP, so the real office egress was traced from firewall logs"
+    ],
+    "terms": [
+      "MediaGet",
+      "Prevented (On Write)",
+      "PUA"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Wrote up a blocked torrent client download and traced the endpoint's real network location beyond the private IP shown in the EDR.",
+    "url": ""
+  },
+  {
+    "id": "triage-portable-anydesk-gcapi-20261210",
+    "date": "2026-12-10",
+    "title": "Portable AnyDesk Behind a gcapi.dll Alert",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "anydesk",
+      "remote-access",
+      "pua"
+    ],
+    "concepts": [
+      "gcapi.dll alerts keep pointing to portable AnyDesk in user folders",
+      "Same ticket and removal flow as earlier remote access tool cases"
+    ],
+    "terms": [
+      "AnyDesk",
+      "gcapi.dll",
+      "T1219"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Triaged another gcapi.dll alert tied to portable AnyDesk and handled it with the standard remote access tool flow.",
+    "url": ""
+  },
+  {
+    "id": "hunting-browser-credential-store-access-20261210",
+    "date": "2026-12-10",
+    "title": "MTH: Non-Browser Processes Reading Browser Credential Stores",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "infostealer",
+      "credential-access"
+    ],
+    "concepts": [
+      "Infostealers read Login Data, Cookies and Local State directly",
+      "Check first whether file read events are even recorded",
+      "Known agents that legitimately touch these files need to be baselined"
+    ],
+    "terms": [
+      "T1555.003",
+      "Login Data",
+      "Local State",
+      "infostealer"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Started a hunt for infostealer behavior: processes other than the browser reading browser credential and cookie stores.",
+    "url": ""
+  },
+  {
+    "id": "research-static-malware-analysis-toolkit-20261211",
+    "date": "2026-12-11",
+    "title": "Static Malware Analysis Beyond strings",
+    "platform": "Self-study",
+    "category": "Malware Analysis",
+    "tags": [
+      "static-analysis",
+      "pe",
+      "yara",
+      "capa",
+      "floss"
+    ],
+    "concepts": [
+      "File type from magic bytes, compiler and packer detection with DIE",
+      "Imphash and fuzzy hashing (ssdeep, TLSH) to group families",
+      "PE header: imports, odd sections, timestamps, PDB path, resources",
+      "FLOSS for obfuscated strings, capa for capabilities mapped to ATT&CK",
+      "Document and script analysis: oletools, pdfid, CyberChef, LNK parsing"
+    ],
+    "terms": [
+      "Detect It Easy",
+      "imphash",
+      "ssdeep",
+      "TLSH",
+      "entropy",
+      "FLOSS",
+      "capa",
+      "YARA",
+      "oletools"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Mapped the static malware analysis toolkit beyond strings and decompilers, from file identification and PE headers to FLOSS, capa and YARA.",
+    "url": ""
+  },
+  {
+    "id": "research-packers-repacking-20261211",
+    "date": "2026-12-11",
+    "title": "Why Malware Authors Pack and Repack",
+    "platform": "Self-study",
+    "category": "Malware Analysis",
+    "tags": [
+      "packers",
+      "evasion",
+      "static-analysis"
+    ],
+    "concepts": [
+      "Packing hides the real code behind a small unpacking stub",
+      "Repacking gives a new hash every time, defeating hash blocklists",
+      "Signs of packing: high entropy, thin import table, odd sections",
+      "Packed is an indicator, not a verdict, since legit software packs too"
+    ],
+    "terms": [
+      "UPX",
+      "Themida",
+      "VMProtect",
+      "stub",
+      "entropy"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Learned why malware is packed or repacked, how to spot it statically, and why EDR leans on in-memory behavior instead.",
+    "url": ""
+  },
+  {
+    "id": "hunting-iis-aspnet-rce-round2-runbook-20261211",
+    "date": "2026-12-11",
+    "title": "NemesIIS Round 2 and a Daily Check Runbook",
+    "platform": "Work",
+    "category": "Documentation",
+    "tags": [
+      "iis",
+      "cve",
+      "runbook",
+      "monitoring"
+    ],
+    "concepts": [
+      "Re-running a CVE hunt until the exposed servers are patched",
+      "Turning the hunt into a daily runbook with clear escalation triggers"
+    ],
+    "terms": [
+      "NemesIIS",
+      "CVE-2026-142748",
+      "runbook"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Ran the second round of the NemesIIS hunt and wrote a daily check runbook to use each shift until patching is done.",
+    "url": ""
+  },
+  {
+    "id": "hunting-remote-tunnel-query-v2-20261211",
+    "date": "2026-12-11",
+    "title": "Remote Tunnel Hunt: Binaries, SSH Flags and AI Agent Parents",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "tunneling",
+      "ai-coding-agent"
+    ],
+    "concepts": [
+      "Covering ngrok, cloudflared, devtunnel, VS Code tunnel, frp, chisel, plink, bore, zrok and Tailscale",
+      "Catching ssh -R and -D plus public tunnel destinations",
+      "Using the parent process to spot AI IDEs opening tunnels",
+      "Using a known case as a canary to validate the query"
+    ],
+    "terms": [
+      "ngrok",
+      "cloudflared",
+      "devtunnel",
+      "frp",
+      "chisel",
+      "ssh -D",
+      "T1572"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Wrote a broader remote tunnel hunt query covering tunnel binaries, SSH tunnel flags and AI IDE parent processes.",
+    "url": ""
   }
 ]
