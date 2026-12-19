@@ -18705,5 +18705,1042 @@
     "problems": [],
     "summary": "Wrote a broader remote tunnel hunt query covering tunnel binaries, SSH tunnel flags and AI IDE parent processes.",
     "url": ""
+  },
+  {
+    "id": "research-xsiam-soar-self-built-design-20261212",
+    "date": "2026-12-12",
+    "title": "XSIAM, SOAR Concepts and a Self-Built SOAR Design",
+    "platform": "Self-study",
+    "category": "Learning / Research",
+    "tags": [
+      "soar",
+      "xsiam",
+      "architecture",
+      "automation"
+    ],
+    "concepts": [
+      "How an AI-driven SOC platform merges SIEM, EDR and SOAR into one data lake",
+      "SOAR building blocks: triggers, playbooks, enrichment, response actions and approval gates",
+      "Designing a small SOAR where AI is used only at development time and the runtime engine stays deterministic",
+      "Playbooks written as YAML so every step is reviewable and testable",
+      "TAP or mirror deployment sees traffic but cannot block it, unlike inline",
+      "What separates a real NDR from a passive sensor"
+    ],
+    "terms": [
+      "Cortex XSIAM",
+      "SOAR",
+      "playbook",
+      "approval gate",
+      "TAP mode",
+      "NDR",
+      "retrohunt"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Studied how XSIAM and SOAR platforms work, then sketched my own small SOAR design with YAML playbooks, a deterministic engine and human approval gates.",
+    "url": ""
+  },
+  {
+    "id": "coursework-basic-math-final-exam-20261212",
+    "date": "2026-12-12",
+    "title": "Final Exam: Basic Mathematics",
+    "platform": "Universitas Terbuka",
+    "category": "Learning / Research",
+    "tags": [
+      "coursework",
+      "mathematics",
+      "final-exam"
+    ],
+    "concepts": [
+      "Online proctored exam with Safe Exam Browser",
+      "Exam questions came from modules I had not studied yet"
+    ],
+    "terms": [
+      "UAS",
+      "online proctoring",
+      "Safe Exam Browser"
+    ],
+    "commands": [],
+    "problems": [
+      "Several topics on the exam were outside what I had prepared"
+    ],
+    "summary": "Sat the Basic Mathematics final exam: 10 of 30 correct, which met my own minimum target of 30 percent.",
+    "url": ""
+  },
+  {
+    "id": "xql-join-union-across-datasets-20261213",
+    "date": "2026-12-13",
+    "title": "XQL Joins: Endpoint Data Against Lookup Datasets",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "join",
+      "ioc"
+    ],
+    "concepts": [
+      "XQL can join the main event dataset with the endpoint inventory and uploaded lookup datasets",
+      "Lookup datasets turn a CSV of IOCs, assets or allowlists into something a query can join on",
+      "inner, left and right joins, plus conflict_strategy for duplicate column names",
+      "union stacks datasets row by row, it does not match columns",
+      "Joins are heavy, so filter and narrow the time range on both sides first"
+    ],
+    "terms": [
+      "join",
+      "union",
+      "lookup dataset",
+      "conflict_strategy",
+      "comp"
+    ],
+    "commands": [
+      "dataset = xdr_data | filter event_type = ENUM.NETWORK | join type = inner (dataset = ioc_list) as ioc ioc.ip = action_remote_ip"
+    ],
+    "problems": [],
+    "summary": "Learned how to join XDR event data with lookup datasets such as an IOC list, which join types exist, and how to keep joins from timing out.",
+    "url": ""
+  },
+  {
+    "id": "research-detection-engineering-roadmap-20261213",
+    "date": "2026-12-13",
+    "title": "Planning a Path from Alert Triage to Detection Engineering",
+    "platform": "Self-study",
+    "category": "Learning / Research",
+    "tags": [
+      "career",
+      "detection-engineering",
+      "automation",
+      "planning"
+    ],
+    "concepts": [
+      "Alert triage and ticket closing are the parts of SOC work most likely to be automated",
+      "Phase 1: Python automation, SOAR playbooks and detection-as-code with Sigma, Git and Atomic Red Team",
+      "Phase 2: Active Directory attack paths as material for detections",
+      "Phase 3: cloud security basics such as audit trails and IAM",
+      "Keep practicing spoken English and documenting work that cannot be automated"
+    ],
+    "terms": [
+      "detection-as-code",
+      "Sigma",
+      "Atomic Red Team",
+      "SOAR",
+      "CloudTrail",
+      "IAM"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Read a future-of-jobs report and turned it into a phased plan to move from alert triage toward detection engineering and SOC automation.",
+    "url": ""
+  },
+  {
+    "id": "coursework-civics-final-exam-20261213",
+    "date": "2026-12-13",
+    "title": "Final Exam: Civic Education",
+    "platform": "Universitas Terbuka",
+    "category": "Learning / Research",
+    "tags": [
+      "coursework",
+      "civics",
+      "final-exam"
+    ],
+    "concepts": [
+      "Last final exam of the first semester"
+    ],
+    "terms": [
+      "UAS",
+      "online proctoring"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Sat the Civic Education final exam, the last final exam of my first semester.",
+    "url": ""
+  },
+  {
+    "id": "troubleshooting-exam-browser-proctoring-20261213",
+    "date": "2026-12-13",
+    "title": "Troubleshooting Safe Exam Browser and Proctoring Connection",
+    "platform": "Universitas Terbuka",
+    "category": "System Administration",
+    "tags": [
+      "windows",
+      "troubleshooting",
+      "networking"
+    ],
+    "concepts": [
+      "Clean reinstall: stop processes, uninstall, then remove leftover AppData, LocalAppData, ProgramData and Program Files folders plus the old config file",
+      "A proctoring app can hang on its connection check even when ping looks normal",
+      "Phone hotspot checks: turn Private DNS off and toggle airplane mode to get a fresh IP",
+      "Work through one change at a time and confirm each result before the next"
+    ],
+    "terms": [
+      "Safe Exam Browser",
+      "proctoring",
+      "Private DNS",
+      "hotspot"
+    ],
+    "commands": [
+      "%AppData%",
+      "%LocalAppData%",
+      "%ProgramData%"
+    ],
+    "problems": [
+      "Proctoring connection screen stuck for over 30 minutes on a phone hotspot"
+    ],
+    "summary": "Did a clean reinstall of Safe Exam Browser and troubleshot a proctoring app that hung on its connection check over a phone hotspot.",
+    "url": ""
+  },
+  {
+    "id": "triage-internal-automation-fp-exclusion-20261214",
+    "date": "2026-12-14",
+    "title": "False Positive from an In-House Automation Tool",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "false-positive",
+      "exclusion",
+      "triage"
+    ],
+    "concepts": [
+      "An in-house Python tool packed as a binary can look like malware to EDR",
+      "Closing with a short, clear note when the activity is a known internal tool",
+      "If it recurs, exclude by path plus hash or signer, never by file name alone"
+    ],
+    "terms": [
+      "exclusion",
+      "PyInstaller",
+      "signer",
+      "false positive"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Closed an EDR alert caused by an in-house automation tool and noted that any exclusion should pin path plus hash or signer, not just the name.",
+    "url": ""
+  },
+  {
+    "id": "triage-api-failed-login-baseline-20261214",
+    "date": "2026-12-14",
+    "title": "Failed API Logins: Baseline Before Calling It an Attack",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "qradar",
+      "aql",
+      "authentication",
+      "web-logs"
+    ],
+    "concepts": [
+      "Repeated HTTP 401 on a login API is not automatically credential stuffing",
+      "Check the same client's history of HTTP 200 responses before deciding",
+      "Many successful logins in working hours from the same client means a real user mistyping",
+      "Web server logs do not show the username when credentials sit in the POST body",
+      "Use the X-Forwarded-For value when the app sits behind a proxy"
+    ],
+    "terms": [
+      "HTTP 401",
+      "X-Forwarded-For",
+      "baseline",
+      "credential stuffing"
+    ],
+    "commands": [
+      "SELECT ... WHERE UTF8(payload) ILIKE '%/api/authenticate%' LAST 7 DAYS"
+    ],
+    "problems": [],
+    "summary": "Checked failed logins on an internal API against the same client's successful login history and found a legitimate user mistyping a password, so no hunt ticket or block.",
+    "url": ""
+  },
+  {
+    "id": "xql-user-to-host-mapping-20261214",
+    "date": "2026-12-14",
+    "title": "Finding a User's Laptop with XQL",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "asset-lookup"
+    ],
+    "concepts": [
+      "Usernames in EDR often carry a domain prefix, so a broad contains match works better than equals",
+      "Rank hosts by last_seen and event count to find the user's main device",
+      "Field types differ per tenant: here the agent IP field was already a string, so arraystring() broke the query"
+    ],
+    "terms": [
+      "actor_effective_username",
+      "agent_ip_addresses",
+      "arraystring"
+    ],
+    "commands": [
+      "filter lowercase(actor_effective_username) contains \"<name>\" | comp count() as event_count, max(_time) as last_seen by hostname, user, ip"
+    ],
+    "problems": [
+      "Query error from wrapping a string field in arraystring()"
+    ],
+    "summary": "Wrote an XQL query to map a user to their laptop and fixed a field type error specific to the tenant.",
+    "url": ""
+  },
+  {
+    "id": "hunting-remote-tunnel-results-20261215",
+    "date": "2026-12-15",
+    "title": "Remote Tunnel Hunt: Running It and Sorting the Noise",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "tunneling",
+      "t1572"
+    ],
+    "concepts": [
+      "30-day discovery first, then drill down per host",
+      "Found a quick tunnel started from inside a container and a named tunnel running as a Windows service",
+      "VS Code tunnel, plink and plain ssh hits were legitimate and ruled out",
+      "A plain -R regex matches chown -R and similar, so match ssh with its flag cluster instead",
+      "EDR network telemetry is incomplete, so counts are lower bounds",
+      "Parse exports with a raised CSV field size limit because command lines contain newlines"
+    ],
+    "terms": [
+      "cloudflared",
+      "quick tunnel",
+      "named tunnel",
+      "Podman",
+      "T1572",
+      "ssh -R"
+    ],
+    "commands": [
+      "ssh\\.exe.*\\s-[a-z]*R\\s",
+      "csv.field_size_limit(10**9)"
+    ],
+    "problems": [
+      "Regex for ssh -R produced noise from unrelated commands"
+    ],
+    "summary": "Ran the remote tunnel hunt, separated real tunnels from legitimate tools, and fixed a noisy ssh regex.",
+    "url": ""
+  },
+  {
+    "id": "documentation-mth-ticket-scoping-20261215",
+    "date": "2026-12-15",
+    "title": "Scoping Hunt Tickets: Split, Dedupe and Tone",
+    "platform": "Work",
+    "category": "Documentation",
+    "tags": [
+      "mth",
+      "ticketing",
+      "mitre-attack"
+    ],
+    "concepts": [
+      "Leave out findings already covered by an earlier hunt ticket",
+      "Split unrelated findings into separate tickets",
+      "Write awareness-only recommendations when the finding involves senior staff or another team",
+      "Prefer T1572 alone over adding a technique that over-claims persistence"
+    ],
+    "terms": [
+      "T1572",
+      "T1543.003",
+      "awareness"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Turned the tunnel hunt into two focused, recommendation-only tickets without repeating findings from an earlier ticket.",
+    "url": ""
+  },
+  {
+    "id": "review-encoded-python-patcher-20261215",
+    "date": "2026-12-15",
+    "title": "Security Read of an Encoded Python Patcher Script",
+    "platform": "Work",
+    "category": "Malware Analysis",
+    "tags": [
+      "python",
+      "code-review",
+      "triage"
+    ],
+    "concepts": [
+      "Decoded a base64-wrapped script and read what it actually does",
+      "It patched another script by string replacement and skipped itself if already applied",
+      "No network calls, subprocess use or credential access, so benign",
+      "Minor issue: unescaped innerHTML in the generated dashboard",
+      "If a script comes from an alert, still check the parent process and command line"
+    ],
+    "terms": [
+      "base64",
+      "idempotent",
+      "str.replace",
+      "innerHTML"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Reviewed an encoded Python patcher script and confirmed it was a benign dashboard patch with one minor HTML escaping issue.",
+    "url": ""
+  },
+  {
+    "id": "triage-ai-coding-agent-powershell-fp-20261216",
+    "date": "2026-12-16",
+    "title": "AI Coding Agent Triggering PowerShell Alerts",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "powershell",
+      "ai-coding-agent",
+      "false-positive"
+    ],
+    "concepts": [
+      "AI coding agents run PowerShell in ways that look like scripted attacks",
+      "Confirm the parent process chain leads back to the agent before closing",
+      "Keep the closure to one line when the cause is clear"
+    ],
+    "terms": [
+      "Claude Code",
+      "PowerShell",
+      "process tree"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Investigated EDR PowerShell alerts caused by an AI coding agent and closed them as false positive.",
+    "url": ""
+  },
+  {
+    "id": "triage-generic-web-attack-rule-hits-20261216",
+    "date": "2026-12-16",
+    "title": "Generic Web Attack Rule: Spam, Noise and Real Payloads",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "qradar",
+      "web-logs",
+      "triage"
+    ],
+    "concepts": [
+      "Encoded characters like %27 and %0D%0A can trigger a rule without any injection payload",
+      "Blog comment spam is real activity, so it is a true positive with no impact",
+      "172.188.x.x is public address space, not RFC1918, so verify who owns the target",
+      "Mention an IP block in the closure only if one was actually done"
+    ],
+    "terms": [
+      "RFC1918",
+      "comment spam",
+      "URL encoding",
+      "true positive"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Triaged generic web attack rule hits, separating a normal request, comment spam and real attack payloads, and checked target ownership for a public 172.x address.",
+    "url": ""
+  },
+  {
+    "id": "hunting-rare-binary-query-tuning-20261216",
+    "date": "2026-12-16",
+    "title": "Tuning a Rare Binary Hunt Query",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "prevalence",
+      "tuning"
+    ],
+    "concepts": [
+      "Prevalence must be counted before filtering by path, otherwise every binary looks rare",
+      "Signature status values: 1 signed, 2 signature problem, 3 unsigned, 4 not checked",
+      "A backslash right before a closing quote breaks the query editor",
+      "Allowlist tools the team has already approved"
+    ],
+    "terms": [
+      "prevalence",
+      "signature status",
+      "allowlist"
+    ],
+    "commands": [],
+    "problems": [
+      "Prevalence computed after the path filter gave wrong results"
+    ],
+    "summary": "Fixed a 7-day rare binary hunt query: prevalence order, signature status values and an editor escaping bug.",
+    "url": ""
+  },
+  {
+    "id": "hunting-unapproved-game-install-20261216",
+    "date": "2026-12-16",
+    "title": "Hunt: Unapproved Game Installs on Work Laptops",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "pua",
+      "policy-violation",
+      "helpdesk"
+    ],
+    "concepts": [
+      "A renamed device can be the same laptop seen in an earlier case",
+      "Policy violations end with a helpdesk uninstall ticket",
+      "Low severity, with a clear title, description and evidence"
+    ],
+    "terms": [
+      "PUA",
+      "policy violation",
+      "Roblox"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Raised a hunt ticket for game installs on two work laptops with helpdesk uninstall requests.",
+    "url": ""
+  },
+  {
+    "id": "documentation-runbook-review-iis-rce-20261216",
+    "date": "2026-12-16",
+    "title": "Reviewing a Daily CVE Check Runbook",
+    "platform": "Work",
+    "category": "Documentation",
+    "tags": [
+      "runbook",
+      "iis",
+      "cve"
+    ],
+    "concepts": [
+      "Reviewed the daily runbook line by line and left suggestions in the doc",
+      "Clear escalation triggers matter more than more checks"
+    ],
+    "terms": [
+      "runbook",
+      "NemesIIS",
+      "CVE-2026-142748"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Reviewed my daily NemesIIS check runbook and added suggestions to make each check clearer.",
+    "url": ""
+  },
+  {
+    "id": "triage-failed-iis-rce-attempts-20261216",
+    "date": "2026-12-16",
+    "title": "Closing Failed IIS RCE Attempts as Real Attacks",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "iis",
+      "cve",
+      "web-attack",
+      "closure"
+    ],
+    "concepts": [
+      "An exploit attempt that fails is still a true positive, just with no impact",
+      "A 404 response means the exploit path was not reached",
+      "Block the source IP through the responder, then record it in the closure",
+      "Keep the impact field consistent with earlier tickets for the same CVE"
+    ],
+    "terms": [
+      "NemesIIS",
+      "CVE-2026-142748",
+      "T1190",
+      "responder"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Closed several failed NemesIIS exploit attempts against public web apps as true positives with no impact, after blocking the source IPs.",
+    "url": ""
+  },
+  {
+    "id": "siem-log-source-group-vs-domain-20261216",
+    "date": "2026-12-16",
+    "title": "SIEM Visibility Check: Groups vs Domains",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "qradar",
+      "aql",
+      "log-sources",
+      "visibility"
+    ],
+    "concepts": [
+      "In QRadar a log source group and a domain are separate things",
+      "Filtering the log source list by group can hide sources that still write to the domain",
+      "Filter AQL by logsourceid, not by name",
+      "For router logs, sourceip holds the router itself, not the client",
+      "Check Data Files Searched to know if retention covers the time range"
+    ],
+    "terms": [
+      "log source group",
+      "domain",
+      "logsourceid",
+      "retention"
+    ],
+    "commands": [
+      "SELECT LOGSOURCENAME(logsourceid), MIN(devicetime), MAX(devicetime) FROM events WHERE domainid = <n> GROUP BY logsourceid"
+    ],
+    "problems": [
+      "First answer was wrong because a log source was hidden by the group filter"
+    ],
+    "summary": "Learned how SIEM groups and domains differ when checking which log sources cover an incident, and corrected an early wrong answer.",
+    "url": ""
+  },
+  {
+    "id": "incident-wordpress-compromise-hunt-queries-20261216",
+    "date": "2026-12-16",
+    "title": "Incident Catch-up: WordPress Backdoor Report to Hunt Queries",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "incident-response",
+      "wordpress",
+      "aql",
+      "xql"
+    ],
+    "concepts": [
+      "Read an incident report on PHP backdoors planted in a WordPress site",
+      "Mapped which logs could and could not see each stage",
+      "Wrote AQL and XQL hunt queries plus detection rule ideas for the same pattern",
+      "Usernames in an attack log can belong to legitimate VPN users, so do not label them as attacker accounts too early"
+    ],
+    "terms": [
+      "webshell",
+      "WordPress",
+      "backdoor",
+      "visibility map"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Caught up on a WordPress compromise ahead of a meeting and turned the report into a visibility map, hunt queries and open questions.",
+    "url": ""
+  },
+  {
+    "id": "automation-web-chat-export-script-20261216",
+    "date": "2026-12-16",
+    "title": "Exporting Web Chat Messages with Browser JavaScript",
+    "platform": "Work",
+    "category": "Web Development",
+    "tags": [
+      "javascript",
+      "automation",
+      "browser"
+    ],
+    "concepts": [
+      "Find the scroll container by walking up from a message row to the first scrollable parent",
+      "Message time and sender sit in a data attribute on each message",
+      "Skip quoted replies or the quote text gets captured instead of the reply",
+      "Run long scripts as an async IIFE that stores results on window, then read them in chunks"
+    ],
+    "terms": [
+      "bookmarklet",
+      "DOM",
+      "async IIFE",
+      "data attribute"
+    ],
+    "commands": [
+      "document.querySelectorAll('[data-pre-plain-text]')"
+    ],
+    "problems": [
+      "Quoted replies were captured instead of the actual message"
+    ],
+    "summary": "Built a bookmarklet and browser script to pull a day's group chat messages instead of copying them by hand.",
+    "url": ""
+  },
+  {
+    "id": "research-gated-security-ai-access-20261217",
+    "date": "2026-12-17",
+    "title": "How Gated Security AI Models Are Accessed",
+    "platform": "Self-study",
+    "category": "Learning / Research",
+    "tags": [
+      "ai",
+      "access-control",
+      "research"
+    ],
+    "concepts": [
+      "Some frontier security models are offered only to organizations, not individuals",
+      "Access tiers add background checks, MFA requirements and, at the top tier, a named security leader",
+      "Individual verification programs for AI tools are usually scoped to defensive work"
+    ],
+    "terms": [
+      "access tier",
+      "due diligence",
+      "MFA"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Read the official program pages for a gated security AI model and confirmed there is no individual application path.",
+    "url": ""
+  },
+  {
+    "id": "writing-cloud-kernel-vuln-recs-20261217",
+    "date": "2026-12-17",
+    "title": "Cloud Vulnerability Findings: Event Time and Kernel Recommendations",
+    "platform": "Work",
+    "category": "Documentation",
+    "tags": [
+      "gcp",
+      "linux-kernel",
+      "vulnerability-management",
+      "writing"
+    ],
+    "concepts": [
+      "Find the newest finding by converting epoch start times to local time",
+      "169.254.x.x is a link-local metadata or collector address",
+      "Explain reachability: a vulnerable kernel module only matters if it can load",
+      "Verify with lsmod and recommend applying the fix when the vendor ships it"
+    ],
+    "terms": [
+      "epoch",
+      "link-local",
+      "mac80211",
+      "nvmet",
+      "lsmod"
+    ],
+    "commands": [
+      "TZ=Asia/Jakarta date -d @<epoch>",
+      "lsmod | grep <module>"
+    ],
+    "problems": [],
+    "summary": "Sorted cloud vulnerability findings by epoch time and wrote English recommendations for two kernel CVEs with a reachability check.",
+    "url": ""
+  },
+  {
+    "id": "investigation-random-domains-gambling-mirrors-20261217",
+    "date": "2026-12-17",
+    "title": "Random-Looking Domains That Were Gambling Mirrors, Not DGA",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "dns",
+      "browser",
+      "investigation"
+    ],
+    "concepts": [
+      "Random-looking domain alerts can be gambling mirror domains rather than DGA malware",
+      "DNS answers pointed to ISP or firewall block pages, or failed to resolve",
+      "No follow-on web connections to those domains, so nothing actually loaded",
+      "Dozens of unrelated sites in the same second points to a browser feature, not a person clicking",
+      "Do not write conclusions about user behavior that the evidence does not show"
+    ],
+    "terms": [
+      "DGA",
+      "mirror domain",
+      "block page",
+      "NXDOMAIN",
+      "NetworkService"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Investigated a random-looking domain alert and found the domains were blocked gambling mirrors queried by the browser, with no follow-on connections.",
+    "url": ""
+  },
+  {
+    "id": "dfir-edr-file-retrieval-browser-profile-20261217",
+    "date": "2026-12-17",
+    "title": "Planning a Browser Artifact Retrieval with EDR",
+    "platform": "Work",
+    "category": "DFIR",
+    "tags": [
+      "cortex-xdr",
+      "chrome",
+      "file-retrieval",
+      "dfir"
+    ],
+    "concepts": [
+      "Pick only the profile files needed: History, Preferences, Secure Preferences, Bookmarks and Local State",
+      "Leave out saved-password files on purpose",
+      "The History database can be locked while the browser runs",
+      "Retrieval stays pending while the endpoint is offline",
+      "XQL filters are case-sensitive, so lowercase hostnames, and comp by cannot take aliases"
+    ],
+    "terms": [
+      "File Retrieval",
+      "Chrome profile",
+      "History",
+      "Local State"
+    ],
+    "commands": [
+      "filter lowercase(agent_hostname) = \"<host>\""
+    ],
+    "problems": [
+      "Retrieval stuck in Pending because the endpoint was offline"
+    ],
+    "summary": "Planned an EDR file retrieval of browser profile artifacts, choosing only the files needed and leaving password stores out.",
+    "url": ""
+  },
+  {
+    "id": "hunting-web-server-spawn-shell-20261218",
+    "date": "2026-12-18",
+    "title": "Hunt: Web Servers Spawning Shells",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "webshell",
+      "t1505.003"
+    ],
+    "concepts": [
+      "PHP CLI as a parent is not a web server, it pulls in every developer script",
+      "Count only real web server parents such as w3wp, httpd, nginx, php-fpm, php-cgi and tomcat",
+      "Exclude workstations and desktop apps that embed PHP",
+      "Check that web server processes are visible in EDR before calling zero results clean",
+      "One identical command repeated around the clock is app code polling, not a webshell operator",
+      "Follow the full process chain with the causality actor to catch grandchildren"
+    ],
+    "terms": [
+      "webshell",
+      "causality_actor_process_image_name",
+      "T1505.003",
+      "T1190",
+      "visibility check"
+    ],
+    "commands": [
+      "filter process ~= \"^(w3wp\\.exe|httpd(\\.exe)?|nginx(\\.exe)?|php-fpm[0-9.]*|php-cgi\\.exe|tomcat[0-9]*\\.exe)$\""
+    ],
+    "problems": [
+      "First run returned thousands of rows, all noise from PHP CLI on developer laptops"
+    ],
+    "summary": "Tuned a web server spawning shell hunt from thousands of noisy rows down to a handful, validated visibility, and closed it with no webshell found.",
+    "url": ""
+  },
+  {
+    "id": "triage-wordpress-rest-api-fp-20261218",
+    "date": "2026-12-18",
+    "title": "WordPress REST API Search Flagged as a Web Attack",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "wordpress",
+      "web-logs",
+      "false-positive"
+    ],
+    "concepts": [
+      "A wp-json posts search with _fields is a normal public API call",
+      "HTTP 200 here only returns public posts",
+      "The _fields pattern is typical of scrapers and AI tools, automated but not an attack",
+      "Only one request from that IP in 30 days, so no scanning pattern"
+    ],
+    "terms": [
+      "wp-json",
+      "REST API",
+      "_fields",
+      "false positive"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Closed a web attack alert on a WordPress REST API search request as false positive after checking the request and the source's history.",
+    "url": ""
+  },
+  {
+    "id": "writing-eol-kernel-branch-rec-20261218",
+    "date": "2026-12-18",
+    "title": "When a CVE Has No Fixed Package: End-of-Life Kernel Branch",
+    "platform": "Work",
+    "category": "Documentation",
+    "tags": [
+      "linux-kernel",
+      "ubuntu",
+      "vulnerability-management",
+      "writing"
+    ],
+    "concepts": [
+      "An empty fixed package field can mean the kernel branch is out of support",
+      "The real fix is moving to a supported kernel branch, then rebooting",
+      "Compensating control: blacklist the unused kernel module",
+      "Split priority: low for the CVE itself, higher for the old kernel branch"
+    ],
+    "terms": [
+      "HWE kernel",
+      "end of life",
+      "module blacklist",
+      "use-after-free"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Wrote an English recommendation explaining why a kernel CVE had no fixed package and why migrating off an end-of-life kernel branch was the real fix.",
+    "url": ""
+  },
+  {
+    "id": "analysis-iis-rce-scanner-payload-20261218",
+    "date": "2026-12-18",
+    "title": "Anatomy of a NemesIIS Scanner Payload",
+    "platform": "Work",
+    "category": "Web Exploitation",
+    "tags": [
+      "iis",
+      "aspnet",
+      "payload-analysis",
+      "cve"
+    ],
+    "concepts": [
+      "The payload uses a cookieless session path and hides VB.NET code inside the URL",
+      "U+2028 line separators and smart quotes are used to break statements",
+      "Path traversal reaches a built-in ASP.NET admin page under WinSxS",
+      "It only writes a unique marker and the machine name, which is how a scanner checks if a target is vulnerable",
+      "Targets running Apache or Laravel are not affected, and a larger 404 size is just the app's own error page"
+    ],
+    "terms": [
+      "NemesIIS",
+      "CVE-2026-142748",
+      "cookieless session",
+      "U+2028",
+      "WinSxS",
+      "T1595.002"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Broke down a NemesIIS scanner payload hitting non-IIS public apps, explained the marker trick, and closed the attempts as real but failed.",
+    "url": ""
+  },
+  {
+    "id": "triage-android-apk-resources-on-workstation-20261218",
+    "date": "2026-12-18",
+    "title": "Extracted Android APK Files on a Windows Laptop",
+    "platform": "Work",
+    "category": "Malware Analysis",
+    "tags": [
+      "android",
+      "apk",
+      "triage"
+    ],
+    "concepts": [
+      "A folder name with a scary word is not a detection label",
+      "The files were extracted APK resources such as AppCompat drawables",
+      "Voice-message style APK names are common in Android malware spread through chat apps",
+      "APKs cannot run on Windows, so the direct risk is low",
+      "Next step: check which processes touched the files, for example 7z, apktool or jadx versus a browser or chat app"
+    ],
+    "terms": [
+      "APK",
+      "AppCompat",
+      "apktool",
+      "jadx"
+    ],
+    "commands": [],
+    "problems": [],
+    "summary": "Triaged extracted Android APK resources found on a work laptop and judged them likely analysis material with low risk on Windows.",
+    "url": ""
+  },
+  {
+    "id": "review-quick-tunnel-ioc-hunt-query-20261218",
+    "date": "2026-12-18",
+    "title": "Reviewing a Quick Tunnel IOC Hunt Query",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "cortex-xdr",
+      "xql",
+      "tunneling",
+      "query-review"
+    ],
+    "concepts": [
+      "Quick tunnel subdomains rarely show up in command lines because the URL is created after the tunnel starts",
+      "Quick tunnel IOCs expire as soon as the tunnel stops",
+      "Word-boundary matches on short words with case-insensitivity are noisy",
+      "Better: combine network events to the tunnel domain with process starts of the tunnel binary"
+    ],
+    "terms": [
+      "trycloudflare.com",
+      "quick tunnel",
+      "runserver",
+      "IOC decay"
+    ],
+    "commands": [
+      "filter (event_type = ENUM.NETWORK and action_external_hostname contains \"trycloudflare.com\") or (event_type = ENUM.PROCESS and action_process_image_name = \"cloudflared.exe\")"
+    ],
+    "problems": [],
+    "summary": "Reviewed a hunt query for quick tunnel IOCs, explained why zero results did not mean clean, and wrote a stronger network plus process version.",
+    "url": ""
+  },
+  {
+    "id": "dfir-sqlite-freepage-carving-browser-history-20261218",
+    "date": "2026-12-18",
+    "title": "Carving Deleted Records from a Browser History Database",
+    "platform": "Work",
+    "category": "DFIR",
+    "tags": [
+      "chrome",
+      "sqlite",
+      "forensics",
+      "carving"
+    ],
+    "concepts": [
+      "Verify the retrieved file hash against the manifest before analysis",
+      "Open SQLite read-only with a file URI",
+      "Active history can look clean while deleted rows still sit in free pages",
+      "Carved hostnames and leftover index cells recovered URLs but not visit times",
+      "Neighbouring row IDs give only a rough time estimate, so label it as inference",
+      "Chrome timestamps are microseconds since 1601"
+    ],
+    "terms": [
+      "SQLite free page",
+      "carving",
+      "rowid",
+      "WebKit timestamp",
+      "sha256"
+    ],
+    "commands": [
+      "sqlite3.connect('file:History?mode=ro', uri=True)",
+      "datetime(visit_time/1000000-11644473600,'unixepoch','+7 hours')"
+    ],
+    "problems": [
+      "Recovered records had no timestamps, only URLs and row IDs"
+    ],
+    "summary": "Carved deleted records from a retrieved browser History database and recovered evidence that the active history no longer showed.",
+    "url": ""
+  },
+  {
+    "id": "investigation-negative-results-correction-20261218",
+    "date": "2026-12-18",
+    "title": "Reading Empty Results and Correcting My Own Assumption",
+    "platform": "Work",
+    "category": "Threat Hunting",
+    "tags": [
+      "investigation",
+      "dns",
+      "methodology",
+      "cortex-xdr"
+    ],
+    "concepts": [
+      "An empty firewall URL log can mean the traffic never passed that sensor or the category was not logged",
+      "An empty EDR network query can mean the event is older than retention",
+      "I had assumed a carved domain was the one in the alert, the empty results proved it was not, so I corrected it",
+      "Restricted chrome:// pages are never written to History, so a gap there does not prove incognito use",
+      "Checked every connection in the time window to confirm nothing reached the blocked domains"
+    ],
+    "terms": [
+      "retention",
+      "TAP mode",
+      "URL filtering",
+      "negative result"
+    ],
+    "commands": [],
+    "problems": [
+      "An early assumption about which domain triggered the alert turned out wrong"
+    ],
+    "summary": "Used empty firewall and EDR results to test my theory, corrected a wrong assumption, and confirmed no connection reached the flagged domains.",
+    "url": ""
+  },
+  {
+    "id": "documentation-investigation-report-diagrams-20261219",
+    "date": "2026-12-19",
+    "title": "Full Investigation Report with Flow Diagrams",
+    "platform": "Work",
+    "category": "Documentation",
+    "tags": [
+      "report-writing",
+      "diagrams",
+      "investigation"
+    ],
+    "concepts": [
+      "Wrote the report for someone else's case so the data is ready if they ask",
+      "Included raw data, every query needed to reproduce the results, and two flow diagrams",
+      "Framed the verdict as a proposal because the case owner closes it",
+      "Recounted the numbers and fixed two counts from my earlier analysis",
+      "Listed open items, such as a signed system binary carrying a malware label with zero detections elsewhere"
+    ],
+    "terms": [
+      "investigation report",
+      "flow diagram",
+      "reproducibility",
+      "proposed verdict"
+    ],
+    "commands": [],
+    "problems": [
+      "Two counts from the earlier analysis were off and had to be corrected"
+    ],
+    "summary": "Wrote a full investigation report with reproducible queries and two flow diagrams, framed as a proposed verdict for the case owner.",
+    "url": ""
   }
 ]
